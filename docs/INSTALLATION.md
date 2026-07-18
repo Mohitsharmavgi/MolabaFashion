@@ -87,7 +87,7 @@ Additional CUSTOMER/EMPLOYEE seed accounts are listed in `database/seed.sql`.
 ## Payments & email — sandbox mode
 
 - **Razorpay**: wired against the real Razorpay Java SDK, but `RAZORPAY_KEY_ID`/`RAZORPAY_KEY_SECRET` default to placeholders. Sign up for a free Razorpay account and swap in your **test mode** keys (dashboard → Settings → API Keys) to exercise the full checkout flow; orders/payments won't actually capture money in test mode.
-- **Email**: wired against real `JavaMailSender`/SMTP. Point `SMTP_HOST`/`SMTP_PORT` at MailHog (default in Docker Compose) to inspect OTP, welcome, and order-status emails without a real mail provider, or at your own SMTP relay's credentials for real delivery.
+- **Email**: wired against real `JavaMailSender`/SMTP. Point `SMTP_HOST`/`SMTP_PORT` at MailHog (default in Docker Compose) to inspect OTP, welcome, and order-status emails without a real mail provider, or at your own SMTP relay's credentials for real delivery. A local `.env` (gitignored, not checked in) can hold real Gmail SMTP credentials (`smtp.gmail.com:587`, an account App Password) for actually-delivered sandbox testing — see `backend/.env.sample` / `deployment/.env.sample` for the shape.
 
 ## Troubleshooting
 
