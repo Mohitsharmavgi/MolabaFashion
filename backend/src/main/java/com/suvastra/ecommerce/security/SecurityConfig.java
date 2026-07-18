@@ -46,7 +46,9 @@ public class SecurityConfig {
             "/brands/**",
             "/products/**",
             "/orders/track",
-            "/reviews/product/**"
+            "/reviews/product/**",
+            "/banners/**",
+            "/cms/**"
     };
 
     private final CustomUserDetailsService userDetailsService;
