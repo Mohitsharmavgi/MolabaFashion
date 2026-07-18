@@ -24,12 +24,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -43,6 +41,7 @@ public class ProductService {
     private final BrandRepository brandRepository;
     private final ProductMapper productMapper;
     private final InventoryService inventoryService;
+    private final ProductCatalogQueryService catalogQueryService;
 
     @Transactional(readOnly = true)
     public PageResponse<ProductSummaryResponse> search(ProductSearchCriteria criteria, Pageable pageable) {
@@ -50,10 +49,8 @@ public class ProductService {
         List<Product> products = page.getContent();
         List<Long> productIds = products.stream().map(Product::getId).toList();
 
-        Map<Long, String> primaryImageByProduct = resolvePrimaryImages(productIds);
-        Set<Long> inStockProductIds = productIds.isEmpty()
-                ? Set.of()
-                : new HashSet<>(productVariantRepository.findProductIdsInStock(productIds));
+        Map<Long, String> primaryImageByProduct = catalogQueryService.resolvePrimaryImages(productIds);
+        Set<Long> inStockProductIds = catalogQueryService.resolveInStockProductIds(productIds);
 
         List<ProductSummaryResponse> content = products.stream().map(product -> {
             ProductSummaryResponse summary = productMapper.toSummaryResponse(product);
@@ -289,24 +286,6 @@ public class ProductService {
                 .availableQuantity(available)
                 .inStock(available > 0)
                 .build();
-    }
-
-    private Map<Long, String> resolvePrimaryImages(List<Long> productIds) {
-        if (productIds.isEmpty()) {
-            return Map.of();
-        }
-        List<ProductImage> images = productImageRepository.findByProductIdInOrderByDisplayOrderAsc(productIds);
-        Map<Long, String> result = new HashMap<>();
-        Map<Long, List<ProductImage>> grouped = images.stream()
-                .collect(Collectors.groupingBy(img -> img.getProduct().getId()));
-        grouped.forEach((productId, imgs) -> {
-            String url = imgs.stream().filter(ProductImage::isPrimary).findFirst()
-                    .or(() -> imgs.stream().findFirst())
-                    .map(ProductImage::getImageUrl)
-                    .orElse(null);
-            result.put(productId, url);
-        });
-        return result;
     }
 
     private String generateUniqueSlug(String name) {
