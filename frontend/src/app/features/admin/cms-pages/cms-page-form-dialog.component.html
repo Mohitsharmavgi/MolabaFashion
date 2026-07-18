@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>{{ data ? 'Edit Page' : 'Add Page' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Slug (URL path)</mat-label>
+      <input matInput formControlName="slug" placeholder="about-us" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Content (HTML)</mat-label>
+      <textarea matInput rows="10" formControlName="content"></textarea>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Meta Title</mat-label>
+      <input matInput formControlName="metaTitle" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Meta Description</mat-label>
+      <input matInput formControlName="metaDescription" />
+    </mat-form-field>
+    <mat-slide-toggle formControlName="published">Published</mat-slide-toggle>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit">Save</button>
+  </mat-dialog-actions>
+</form>

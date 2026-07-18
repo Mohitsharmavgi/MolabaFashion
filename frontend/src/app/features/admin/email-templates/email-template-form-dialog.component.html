@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>{{ data ? 'Edit Email Template' : 'Add Email Template' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Template Code</mat-label>
+      <input matInput formControlName="code" placeholder="ORDER_CONFIRMATION" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Subject</mat-label>
+      <input matInput formControlName="subject" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Body HTML (use {{ '{{' }}placeholder{{ '}}' }} tokens)</mat-label>
+      <textarea matInput rows="8" formControlName="bodyHtml"></textarea>
+    </mat-form-field>
+    <mat-slide-toggle formControlName="active">Active</mat-slide-toggle>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit">Save</button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,22 @@
+h4 {
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.permission-group {
+  margin-bottom: var(--space-3);
+
+  strong {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-1);
+  }
+}
+
+.permission-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-1);
+}

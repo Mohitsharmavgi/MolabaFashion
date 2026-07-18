@@ -87,4 +87,29 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./reports/reports.component').then((m) => m.ReportsComponent),
     title: 'Reports | Suvastra Admin',
   },
+  {
+    path: 'roles',
+    loadComponent: () => import('./roles/roles-list.component').then((m) => m.RolesListComponent),
+    title: 'Roles & Permissions | Suvastra Admin',
+  },
+  {
+    path: 'users',
+    loadComponent: () => import('./users/user-management.component').then((m) => m.UserManagementComponent),
+    title: 'User Management | Suvastra Admin',
+  },
+  {
+    path: 'cms-pages',
+    loadComponent: () => import('./cms-pages/cms-pages-list.component').then((m) => m.CmsPagesListComponent),
+    title: 'CMS Pages | Suvastra Admin',
+  },
+  {
+    path: 'email-templates',
+    loadComponent: () => import('./email-templates/email-templates-list.component').then((m) => m.EmailTemplatesListComponent),
+    title: 'Email Templates | Suvastra Admin',
+  },
+  {
+    path: 'settings',
+    loadComponent: () => import('./settings/settings-list.component').then((m) => m.SettingsListComponent),
+    title: 'Settings | Suvastra Admin',
+  },
 ];
