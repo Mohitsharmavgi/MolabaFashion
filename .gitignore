@@ -1,0 +1,31 @@
+# ---- Root ----
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.sample
+
+# ---- Backend (Maven / Java) ----
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/*.iml
+backend/.idea/
+backend/HELP.md
+backend/logs/
+
+# ---- Frontend (Angular / Node) ----
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/*.log
+frontend/npm-debug.log*
+
+# ---- IDE ----
+.vscode/
+.idea/
+*.iml
+
+# ---- Docker ----
+deployment/mysql-data/
