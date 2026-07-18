@@ -1,0 +1,164 @@
+<div class="container py-6">
+  <app-breadcrumb [items]="[{ label: pageTitle() }]" />
+
+  <div class="shop-header">
+    <h1>{{ pageTitle() }}</h1>
+    <div class="shop-controls">
+      <button mat-stroked-button class="filter-toggle" (click)="filtersOpen.set(!filtersOpen())">
+        <mat-icon>tune</mat-icon> Filters
+      </button>
+      <mat-form-field appearance="outline" class="sort-field">
+        <mat-label>Sort by</mat-label>
+        <mat-select [(ngModel)]="sort" (selectionChange)="applyFilters()">
+          <mat-option value="createdAt,desc">Newest First</mat-option>
+          <mat-option value="basePrice,asc">Price: Low to High</mat-option>
+          <mat-option value="basePrice,desc">Price: High to Low</mat-option>
+          <mat-option value="avgRating,desc">Highest Rated</mat-option>
+          <mat-option value="totalSold,desc">Most Popular</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+    <aside class="filters-panel" [class.open]="filtersOpen()">
+      <div class="filters-header">
+        <h3>Filters</h3>
+        <button mat-icon-button (click)="filtersOpen.set(false)" class="close-filters">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      @if (subcategories().length) {
+        <div class="filter-group">
+          <h4>Subcategory</h4>
+          <mat-form-field appearance="outline">
+            <mat-select [(ngModel)]="selectedSubcategory">
+              <mat-option value="">All</mat-option>
+              @for (sub of subcategories(); track sub.id) {
+                <mat-option [value]="sub.slug">{{ sub.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      }
+
+      <div class="filter-group">
+        <h4>Brand</h4>
+        <mat-form-field appearance="outline">
+          <mat-select [(ngModel)]="selectedBrand">
+            <mat-option value="">All Brands</mat-option>
+            @for (brand of brands(); track brand.id) {
+              <mat-option [value]="brand.slug">{{ brand.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="filter-group">
+        <h4>Gender</h4>
+        <mat-form-field appearance="outline">
+          <mat-select [(ngModel)]="selectedGender">
+            <mat-option value="">All</mat-option>
+            <mat-option value="WOMEN">Women</mat-option>
+            <mat-option value="MEN">Men</mat-option>
+            <mat-option value="KIDS">Kids</mat-option>
+            <mat-option value="UNISEX">Unisex</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <div class="price-inputs">
+          <mat-form-field appearance="outline">
+            <mat-label>Min</mat-label>
+            <input matInput type="number" min="0" [(ngModel)]="minPrice" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Max</mat-label>
+            <input matInput type="number" min="0" [(ngModel)]="maxPrice" />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Color</h4>
+        <div class="chip-list">
+          @for (color of colorOptions; track color) {
+            <button
+              type="button"
+              class="chip"
+              [class.selected]="selectedColor === color"
+              (click)="selectedColor = selectedColor === color ? '' : color">
+              {{ color }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Size</h4>
+        <div class="chip-list">
+          @for (size of sizeOptions; track size) {
+            <button
+              type="button"
+              class="chip"
+              [class.selected]="selectedSize === size"
+              (click)="selectedSize = selectedSize === size ? '' : size">
+              {{ size }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Minimum Rating</h4>
+        <mat-form-field appearance="outline">
+          <mat-select [(ngModel)]="minRating">
+            <mat-option [value]="null">Any Rating</mat-option>
+            <mat-option [value]="4">4 &amp; above</mat-option>
+            <mat-option [value]="3">3 &amp; above</mat-option>
+            <mat-option [value]="2">2 &amp; above</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="filter-actions">
+        <button mat-stroked-button (click)="clearFilters()">Clear All</button>
+        <button mat-flat-button color="primary" (click)="applyFilters()">Apply Filters</button>
+      </div>
+    </aside>
+
+    <div class="results-panel">
+      @if (loading()) {
+        <div class="product-grid">
+          @for (i of [1,2,3,4,5,6,7,8]; track i) {
+            <div class="skeleton-card"></div>
+          }
+        </div>
+      } @else if (products().length) {
+        <div class="product-grid">
+          @for (product of products(); track product.id) {
+            <app-product-card [product]="product" [wishlisted]="isWishlisted(product.id)" (wishlistToggle)="onWishlistToggle($event)" />
+          }
+        </div>
+        <mat-paginator
+          [length]="totalElements()"
+          [pageSize]="pageSize()"
+          [pageIndex]="pageIndex()"
+          [pageSizeOptions]="[12, 24, 48]"
+          (page)="onPageChange($event)" />
+      } @else {
+        <app-empty-state
+          icon="search_off"
+          title="No products found"
+          message="Try adjusting your filters or search terms."
+        />
+        <div class="text-center">
+          <button mat-flat-button color="primary" (click)="clearFilters()">Clear Filters</button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+@if (banners.length) {
+  <div class="hero-slider">
+    @for (banner of banners; track banner.id; let i = $index) {
+      <a
+        class="slide"
+        [class.active]="i === activeIndex()"
+        [routerLink]="banner.linkUrl || null"
+        [style.background-image]="'url(' + banner.imageUrl + ')'">
+        <div class="slide-overlay">
+          <div class="slide-copy container">
+            <h1>{{ banner.title }}</h1>
+            @if (banner.subtitle) {
+              <p>{{ banner.subtitle }}</p>
+            }
+            @if (banner.linkUrl) {
+              <span class="cta">Shop Now</span>
+            }
+          </div>
+        </div>
+      </a>
+    }
+
+    @if (banners.length > 1) {
+      <button class="nav-btn prev" (click)="previous()" aria-label="Previous slide">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <button class="nav-btn next" (click)="next()" aria-label="Next slide">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+
+      <div class="dots">
+        @for (banner of banners; track banner.id; let i = $index) {
+          <button
+            class="dot"
+            [class.active]="i === activeIndex()"
+            (click)="goTo(i)"
+            [attr.aria-label]="'Go to slide ' + (i + 1)">
+          </button>
+        }
+      </div>
+    }
+  </div>
+}

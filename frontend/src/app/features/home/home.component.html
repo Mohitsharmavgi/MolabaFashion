@@ -1,0 +1,172 @@
+<app-hero-slider [banners]="heroBanners()" />
+
+<!-- Category Cards -->
+@if (categories().length) {
+  <section class="container py-7">
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="section-subtitle">Curated ethnic wear for every member of the family</p>
+    <div class="category-grid">
+      @for (category of categories(); track category.id) {
+        <a [routerLink]="['/shop', category.slug]" class="category-card">
+          @if (category.imageUrl) {
+            <img [src]="category.imageUrl" [alt]="category.name" loading="lazy" />
+          } @else {
+            <div class="category-placeholder"><mat-icon>checkroom</mat-icon></div>
+          }
+          <span class="category-name">{{ category.name }}</span>
+        </a>
+      }
+    </div>
+  </section>
+}
+
+<!-- Trending Collections -->
+@if (trending().length) {
+  <section class="container py-7 alt-bg">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title text-left">Trending Collections</h2>
+        <p class="section-subtitle text-left">What everyone's adding to cart right now</p>
+      </div>
+      <a routerLink="/shop" [queryParams]="{ trending: true }" class="view-all">View All</a>
+    </div>
+    <div class="product-grid">
+      @for (product of trending(); track product.id) {
+        <app-product-card [product]="product" [wishlisted]="isWishlisted(product.id)" (wishlistToggle)="onWishlistToggle($event)" />
+      }
+    </div>
+  </section>
+}
+
+<!-- New Arrivals -->
+@if (newArrivals().length) {
+  <section class="container py-7">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title text-left">New Arrivals</h2>
+        <p class="section-subtitle text-left">Fresh off the loom, just for you</p>
+      </div>
+      <a routerLink="/new-arrivals" class="view-all">View All</a>
+    </div>
+    <div class="product-grid">
+      @for (product of newArrivals(); track product.id) {
+        <app-product-card [product]="product" [wishlisted]="isWishlisted(product.id)" (wishlistToggle)="onWishlistToggle($event)" />
+      }
+    </div>
+  </section>
+}
+
+<!-- Festival Collection -->
+@if (festivalBanners().length || festivalProducts().length) {
+  <section class="festival-section">
+    @if (festivalBanners().length) {
+      <a class="festival-banner" [routerLink]="festivalBanners()[0].linkUrl || null"
+         [style.background-image]="'url(' + festivalBanners()[0].imageUrl + ')'">
+        <div class="festival-overlay">
+          <h2>{{ festivalBanners()[0].title }}</h2>
+          @if (festivalBanners()[0].subtitle) {
+            <p>{{ festivalBanners()[0].subtitle }}</p>
+          }
+        </div>
+      </a>
+    }
+    @if (festivalProducts().length) {
+      <div class="container py-7">
+        <div class="product-grid">
+          @for (product of festivalProducts(); track product.id) {
+            <app-product-card [product]="product" [wishlisted]="isWishlisted(product.id)" (wishlistToggle)="onWishlistToggle($event)" />
+          }
+        </div>
+      </div>
+    }
+  </section>
+}
+
+<!-- Best Sellers -->
+@if (bestSellers().length) {
+  <section class="container py-7 alt-bg">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title text-left">Best Sellers</h2>
+        <p class="section-subtitle text-left">Loved again and again by Suvastra shoppers</p>
+      </div>
+      <a routerLink="/best-sellers" class="view-all">View All</a>
+    </div>
+    <div class="product-grid">
+      @for (product of bestSellers(); track product.id) {
+        <app-product-card [product]="product" [wishlisted]="isWishlisted(product.id)" (wishlistToggle)="onWishlistToggle($event)" />
+      }
+    </div>
+  </section>
+}
+
+<!-- Offers -->
+@if (offerProducts().length) {
+  <section class="container py-7">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title text-left">Today's Offers</h2>
+        <p class="section-subtitle text-left">Our steepest discounts, while stocks last</p>
+      </div>
+      <a routerLink="/offers" class="view-all">View All</a>
+    </div>
+    <div class="product-grid">
+      @for (product of offerProducts(); track product.id) {
+        <app-product-card [product]="product" [wishlisted]="isWishlisted(product.id)" (wishlistToggle)="onWishlistToggle($event)" />
+      }
+    </div>
+  </section>
+}
+
+<!-- Featured Products -->
+@if (featured().length) {
+  <section class="container py-7 alt-bg">
+    <h2 class="section-title">Featured Picks</h2>
+    <p class="section-subtitle">Hand-picked by our styling team</p>
+    <div class="product-grid">
+      @for (product of featured(); track product.id) {
+        <app-product-card [product]="product" [wishlisted]="isWishlisted(product.id)" (wishlistToggle)="onWishlistToggle($event)" />
+      }
+    </div>
+  </section>
+}
+
+<!-- Customer Reviews -->
+@if (reviews().length) {
+  <section class="container py-7">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">Real reviews from real Suvastra shoppers</p>
+    <div class="reviews-grid">
+      @for (review of reviews(); track review.id) {
+        <div class="review-card">
+          <app-rating-stars [rating]="review.rating" />
+          @if (review.title) {
+            <h4>{{ review.title }}</h4>
+          }
+          <p>&ldquo;{{ review.comment }}&rdquo;</p>
+          <div class="reviewer">
+            {{ review.reviewerName }}
+            @if (review.verifiedPurchase) {
+              <span class="verified"><mat-icon>verified</mat-icon> Verified Buyer</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+<!-- Instagram-style Gallery -->
+@if (galleryImages().length) {
+  <section class="container py-7 alt-bg">
+    <h2 class="section-title">Styled by Suvastra</h2>
+    <p class="section-subtitle">Tag &#64;suvastra.wear to be featured</p>
+    <div class="gallery-grid">
+      @for (image of galleryImages(); track image) {
+        <div class="gallery-item" [style.background-image]="'url(' + image + ')'">
+          <mat-icon>photo_camera</mat-icon>
+        </div>
+      }
+    </div>
+  </section>
+}
