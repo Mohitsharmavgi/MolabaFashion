@@ -1,0 +1,103 @@
+@if (loading()) {
+  <p class="text-secondary">Loading order...</p>
+} @else if (order()) {
+  @let o = order()!;
+  <div class="detail-header">
+    <div>
+      <h1 class="page-title">Order #{{ o.orderNumber }}</h1>
+      <p class="text-secondary">Placed on {{ o.placedAt | date: 'medium' }}</p>
+    </div>
+    <div class="header-actions">
+      <button mat-stroked-button (click)="downloadInvoice()"><mat-icon>download</mat-icon> Invoice</button>
+      @if (cancellableStatuses.includes(o.orderStatus)) {
+        <button mat-stroked-button color="warn" [disabled]="cancelling()" (click)="cancelOrder()">
+          {{ cancelling() ? 'Cancelling...' : 'Cancel Order' }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Status Timeline</h3>
+    <div class="timeline">
+      @for (entry of o.statusHistory; track entry.changedAt) {
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div>
+            <strong>{{ entry.status }}</strong>
+            @if (entry.remarks) { <p>{{ entry.remarks }}</p> }
+            <span class="time">{{ entry.changedAt | date: 'medium' }}</span>
+          </div>
+        </div>
+      }
+    </div>
+    @if (o.trackingNumber) {
+      <p class="courier-info">Courier: {{ o.courierName }} &middot; Tracking No: {{ o.trackingNumber }}</p>
+    }
+  </div>
+
+  <div class="card">
+    <h3>Items</h3>
+    @for (item of o.items; track item.id) {
+      <div class="order-item">
+        @if (item.primaryImageUrl) {
+          <img [src]="item.primaryImageUrl" [alt]="item.productName" class="item-image" />
+        } @else {
+          <div class="item-image placeholder"></div>
+        }
+        <div class="item-info">
+          <a [routerLink]="['/product', item.productSlug]">{{ item.productName }}</a>
+          <p class="text-secondary">{{ item.color }} / {{ item.size }} &middot; Qty {{ item.quantity }}</p>
+          <p class="item-status">{{ item.itemStatus }}</p>
+        </div>
+        <strong>₹{{ item.lineTotal | number: '1.0-0' }}</strong>
+        @if (o.orderStatus === 'DELIVERED' && item.itemStatus === 'ACTIVE') {
+          <button mat-button (click)="openReturnForm(item)">Return / Exchange</button>
+        }
+      </div>
+
+      @if (returnItemId() === item.id) {
+        <form [formGroup]="returnForm" (ngSubmit)="submitReturnRequest()" class="return-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Request Type</mat-label>
+            <mat-select formControlName="requestType">
+              <mat-option value="RETURN">Return</mat-option>
+              <mat-option value="EXCHANGE">Exchange</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Reason</mat-label>
+            <input matInput formControlName="reason" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Comments (optional)</mat-label>
+            <textarea matInput rows="2" formControlName="comments"></textarea>
+          </mat-form-field>
+          <div class="form-actions">
+            <button mat-button type="button" (click)="returnItemId.set(null)">Cancel</button>
+            <button mat-flat-button color="primary" type="submit">Submit Request</button>
+          </div>
+        </form>
+      }
+    }
+  </div>
+
+  <div class="address-grid">
+    <div class="card">
+      <h3>Shipping Address</h3>
+      <p>{{ o.shippingAddress.fullName }} &middot; {{ o.shippingAddress.phone }}</p>
+      <p>{{ o.shippingAddress.addressLine1 }}, {{ o.shippingAddress.addressLine2 }}</p>
+      <p>{{ o.shippingAddress.city }}, {{ o.shippingAddress.state }} - {{ o.shippingAddress.postalCode }}</p>
+    </div>
+    <div class="card">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span>₹{{ o.subtotal | number: '1.2-2' }}</span></div>
+      <div class="summary-row"><span>Discount</span><span>-₹{{ o.discountAmount | number: '1.2-2' }}</span></div>
+      <div class="summary-row"><span>Shipping</span><span>₹{{ o.shippingCharge | number: '1.2-2' }}</span></div>
+      <div class="summary-row"><span>GST</span><span>₹{{ o.gstAmount | number: '1.2-2' }}</span></div>
+      <div class="summary-row total"><span>Grand Total</span><span>₹{{ o.grandTotal | number: '1.2-2' }}</span></div>
+    </div>
+  </div>
+} @else {
+  <p>Order not found.</p>
+}

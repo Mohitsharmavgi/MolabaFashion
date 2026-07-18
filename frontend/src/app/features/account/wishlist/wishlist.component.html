@@ -1,0 +1,42 @@
+<h1 class="page-title">My Wishlist</h1>
+
+@if (wishlistService.items().length === 0) {
+  <app-empty-state
+    icon="favorite_border"
+    title="Your wishlist is empty"
+    message="Save products you love and find them here anytime."
+    actionLabel="Discover Products"
+    actionLink="/shop" />
+} @else {
+  <div class="wishlist-grid">
+    @for (item of wishlistService.items(); track item.wishlistId) {
+      <div class="wishlist-card">
+        <a [routerLink]="['/product', item.slug]" class="image-link">
+          @if (item.primaryImageUrl) {
+            <img [src]="item.primaryImageUrl" [alt]="item.name" />
+          } @else {
+            <div class="placeholder"><mat-icon>image</mat-icon></div>
+          }
+        </a>
+        <div class="info">
+          <a [routerLink]="['/product', item.slug]" class="name">{{ item.name }}</a>
+          <div class="price-row">
+            <span class="price">₹{{ item.discountedPrice | number: '1.0-0' }}</span>
+            @if (item.discountedPrice < item.basePrice) {
+              <span class="mrp">₹{{ item.basePrice | number: '1.0-0' }}</span>
+            }
+          </div>
+          @if (!item.inStock) {
+            <span class="out-of-stock">Out of Stock</span>
+          }
+          <div class="card-actions">
+            <a mat-flat-button color="primary" [routerLink]="['/product', item.slug]">View Product</a>
+            <button mat-icon-button (click)="remove(item.productId)" aria-label="Remove from wishlist">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

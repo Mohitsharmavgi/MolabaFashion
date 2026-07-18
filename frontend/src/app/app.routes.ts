@@ -54,6 +54,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/track-order/track-order.component').then((m) => m.TrackOrderComponent),
         title: 'Track Order | Suvastra',
       },
+      {
+        path: 'account',
+        canActivate: [authGuard],
+        loadChildren: () => import('./features/account/account.routes').then((m) => m.ACCOUNT_ROUTES),
+      },
       { path: '**', loadComponent: () => import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent) },
     ],
   },

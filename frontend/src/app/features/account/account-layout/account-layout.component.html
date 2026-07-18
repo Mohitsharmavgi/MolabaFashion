@@ -1,0 +1,27 @@
+<div class="container py-6 account-layout">
+  <aside class="account-sidebar">
+    <div class="account-user">
+      <mat-icon>account_circle</mat-icon>
+      <div>
+        <strong>{{ authService.currentUser()?.fullName }}</strong>
+        <p>{{ authService.currentUser()?.email }}</p>
+      </div>
+    </div>
+    <mat-nav-list>
+      @for (item of navItems; track item.link) {
+        <a mat-list-item [routerLink]="item.link" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+      <button mat-list-item (click)="logout()" class="logout-item">
+        <mat-icon matListItemIcon>logout</mat-icon>
+        <span matListItemTitle>Logout</span>
+      </button>
+    </mat-nav-list>
+  </aside>
+
+  <div class="account-content">
+    <router-outlet />
+  </div>
+</div>

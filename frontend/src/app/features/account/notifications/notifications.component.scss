@@ -1,0 +1,64 @@
+@use 'account-card';
+
+:host {
+  @include account-card.account-page;
+  display: block;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-5);
+
+  .page-title { margin-bottom: 0; }
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.notification-item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  cursor: pointer;
+  position: relative;
+
+  &.unread {
+    background: var(--color-surface-alt);
+  }
+
+  mat-icon {
+    color: var(--color-primary);
+  }
+}
+
+.notification-body {
+  flex: 1;
+
+  p {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin: 4px 0;
+  }
+
+  .time {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-rani-pink);
+  margin-top: 6px;
+}

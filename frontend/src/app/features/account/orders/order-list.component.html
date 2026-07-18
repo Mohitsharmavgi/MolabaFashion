@@ -1,0 +1,37 @@
+<h1 class="page-title">My Orders</h1>
+
+@if (loading()) {
+  <p class="text-secondary">Loading orders...</p>
+} @else if (orders().length === 0) {
+  <app-empty-state
+    icon="receipt_long"
+    title="No orders yet"
+    message="When you place an order, it will show up here."
+    actionLabel="Start Shopping"
+    actionLink="/shop" />
+} @else {
+  <div class="order-list">
+    @for (order of orders(); track order.id) {
+      <a [routerLink]="[order.id]" class="order-row">
+        @if (order.thumbnailUrl) {
+          <img [src]="order.thumbnailUrl" [alt]="order.orderNumber" class="thumb" />
+        } @else {
+          <div class="thumb placeholder"></div>
+        }
+        <div class="order-info">
+          <strong>#{{ order.orderNumber }}</strong>
+          <span class="text-secondary">{{ order.placedAt | date: 'mediumDate' }} &middot; {{ order.itemCount }} item(s)</span>
+        </div>
+        <span class="status-badge" [class]="statusClass(order.orderStatus)">{{ order.orderStatus }}</span>
+        <strong class="order-total">₹{{ order.grandTotal | number: '1.2-2' }}</strong>
+      </a>
+    }
+  </div>
+
+  <mat-paginator
+    [length]="totalElements()"
+    [pageSize]="pageSize()"
+    [pageIndex]="pageIndex()"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="onPageChange($event)" />
+}

@@ -1,0 +1,6 @@
+@use 'account-card';
+
+:host {
+  @include account-card.account-page;
+  display: block;
+}
