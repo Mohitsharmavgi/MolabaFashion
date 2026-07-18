@@ -22,6 +22,7 @@ public class ReviewResponse {
     private boolean verifiedPurchase;
     private int likeCount;
     private boolean likedByCurrentUser;
+    private boolean approved;
     private List<String> imageUrls;
     private LocalDateTime createdAt;
 }

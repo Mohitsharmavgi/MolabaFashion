@@ -153,6 +153,7 @@ public class ReviewService {
                 .verifiedPurchase(review.isVerifiedPurchase())
                 .likeCount(review.getLikeCount())
                 .likedByCurrentUser(likedByCurrentUser)
+                .approved(review.isApproved())
                 .imageUrls(review.getImages().stream().map(ReviewImage::getImageUrl).toList())
                 .createdAt(review.getCreatedAt())
                 .build();
