@@ -8,6 +8,7 @@ export interface Review {
   verifiedPurchase: boolean;
   likeCount: number;
   likedByCurrentUser: boolean;
+  approved: boolean;
   imageUrls: string[];
   createdAt: string;
 }

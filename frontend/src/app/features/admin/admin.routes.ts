@@ -42,4 +42,34 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./inventory/inventory-list.component').then((m) => m.InventoryListComponent),
     title: 'Inventory | Suvastra Admin',
   },
+  {
+    path: 'orders',
+    loadComponent: () => import('./orders/orders-list.component').then((m) => m.OrdersListComponent),
+    title: 'Orders | Suvastra Admin',
+  },
+  {
+    path: 'orders/:id',
+    loadComponent: () => import('./orders/order-detail-admin.component').then((m) => m.OrderDetailAdminComponent),
+    title: 'Order Details | Suvastra Admin',
+  },
+  {
+    path: 'returns',
+    loadComponent: () => import('./returns/returns-list.component').then((m) => m.ReturnsListComponent),
+    title: 'Returns & Exchanges | Suvastra Admin',
+  },
+  {
+    path: 'customers',
+    loadComponent: () => import('./customers/customers-list.component').then((m) => m.CustomersListComponent),
+    title: 'Customers | Suvastra Admin',
+  },
+  {
+    path: 'coupons',
+    loadComponent: () => import('./coupons/coupons-list.component').then((m) => m.CouponsListComponent),
+    title: 'Coupons | Suvastra Admin',
+  },
+  {
+    path: 'reviews',
+    loadComponent: () => import('./reviews/reviews-list.component').then((m) => m.ReviewsListComponent),
+    title: 'Reviews | Suvastra Admin',
+  },
 ];

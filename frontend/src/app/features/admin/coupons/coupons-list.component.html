@@ -1,0 +1,52 @@
+<div class="toolbar">
+  <h1 class="page-title">Coupon Management</h1>
+  <button mat-flat-button color="primary" (click)="openCreate()"><mat-icon>add</mat-icon> Add Coupon</button>
+</div>
+
+<div class="panel-card">
+  @if (loading()) {
+    <p class="text-secondary">Loading coupons...</p>
+  } @else {
+    <table mat-table [dataSource]="coupons()" class="mat-elevation-z0">
+      <ng-container matColumnDef="code">
+        <th mat-header-cell *matHeaderCellDef>Code</th>
+        <td mat-cell *matCellDef="let c"><strong>{{ c.code }}</strong><br /><span class="text-secondary">{{ c.description }}</span></td>
+      </ng-container>
+      <ng-container matColumnDef="discount">
+        <th mat-header-cell *matHeaderCellDef>Discount</th>
+        <td mat-cell *matCellDef="let c">
+          {{ c.discountType === 'PERCENTAGE' ? c.discountValue + '%' : '₹' + c.discountValue }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="minOrder">
+        <th mat-header-cell *matHeaderCellDef>Min Order</th>
+        <td mat-cell *matCellDef="let c">₹{{ c.minOrderAmount }}</td>
+      </ng-container>
+      <ng-container matColumnDef="usage">
+        <th mat-header-cell *matHeaderCellDef>Usage</th>
+        <td mat-cell *matCellDef="let c">{{ c.usedCount }} / {{ c.usageLimit ?? '∞' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="validity">
+        <th mat-header-cell *matHeaderCellDef>Validity</th>
+        <td mat-cell *matCellDef="let c">{{ c.validFrom | date: 'mediumDate' }} - {{ c.validTo | date: 'mediumDate' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="active">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let c">
+          <span class="status-chip" [class.active]="c.active" [class.inactive]="!c.active">
+            {{ c.active ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let c">
+          <button mat-icon-button (click)="openEdit(c)"><mat-icon>edit</mat-icon></button>
+          <button mat-icon-button color="warn" (click)="delete(c)"><mat-icon>delete</mat-icon></button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  }
+</div>

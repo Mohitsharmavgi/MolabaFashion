@@ -1,0 +1,21 @@
+@use 'admin-page';
+
+:host {
+  @include admin-page.admin-page;
+  display: block;
+}
+
+.action-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.status-field {
+  width: 160px;
+}
+
+.refund-field {
+  width: 110px;
+}

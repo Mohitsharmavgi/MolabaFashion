@@ -11,3 +11,6 @@ export * from './banner.model';
 export * from './notification.model';
 export * from './payment.model';
 export * from './admin.model';
+export * from './admin-order.model';
+export * from './admin-user.model';
+export * from './admin-coupon.model';

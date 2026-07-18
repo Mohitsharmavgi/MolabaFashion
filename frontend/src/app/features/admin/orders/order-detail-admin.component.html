@@ -1,0 +1,89 @@
+@if (loading()) {
+  <p class="text-secondary">Loading order...</p>
+} @else if (order()) {
+  @let o = order()!;
+  <div class="toolbar">
+    <h1 class="page-title">Order #{{ o.orderNumber }}</h1>
+    <a mat-button routerLink="/admin/orders"><mat-icon>arrow_back</mat-icon> Back to Orders</a>
+  </div>
+
+  <div class="two-col">
+    <div class="panel-card">
+      <h3>Items</h3>
+      @for (item of o.items; track item.id) {
+        <div class="item-row">
+          @if (item.primaryImageUrl) {
+            <img [src]="item.primaryImageUrl" [alt]="item.productName" class="thumb" />
+          } @else {
+            <div class="thumb placeholder"></div>
+          }
+          <div>
+            <strong>{{ item.productName }}</strong>
+            <p class="text-secondary">{{ item.color }} / {{ item.size }} &middot; Qty {{ item.quantity }} &middot; {{ item.itemStatus }}</p>
+          </div>
+          <strong>₹{{ item.lineTotal | number: '1.2-2' }}</strong>
+        </div>
+      }
+
+      <h3 class="mt-section">Customer &amp; Shipping</h3>
+      <p>{{ o.shippingAddress.fullName }} &middot; {{ o.shippingAddress.phone }}</p>
+      <p>{{ o.shippingAddress.addressLine1 }}, {{ o.shippingAddress.city }}, {{ o.shippingAddress.state }} - {{ o.shippingAddress.postalCode }}</p>
+
+      <h3 class="mt-section">Status History</h3>
+      <div class="timeline">
+        @for (entry of o.statusHistory; track entry.changedAt) {
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div>
+              <strong>{{ entry.status }}</strong>
+              @if (entry.remarks) { <p>{{ entry.remarks }}</p> }
+              <span class="time">{{ entry.changedAt | date: 'medium' }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div>
+      <div class="panel-card">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span>₹{{ o.subtotal | number: '1.2-2' }}</span></div>
+        <div class="summary-row"><span>Discount</span><span>-₹{{ o.discountAmount | number: '1.2-2' }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span>₹{{ o.shippingCharge | number: '1.2-2' }}</span></div>
+        <div class="summary-row"><span>GST</span><span>₹{{ o.gstAmount | number: '1.2-2' }}</span></div>
+        <div class="summary-row total"><span>Grand Total</span><span>₹{{ o.grandTotal | number: '1.2-2' }}</span></div>
+        <p class="text-secondary mt-section">Payment Method: {{ o.paymentMethod }}</p>
+        <p class="text-secondary">Payment Status: {{ o.paymentStatus }}</p>
+      </div>
+
+      <div class="panel-card">
+        <h3>Update Status</h3>
+        <form [formGroup]="statusForm" (ngSubmit)="updateStatus()">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Order Status</mat-label>
+            <mat-select formControlName="orderStatus">
+              @for (status of statuses; track status) {
+                <mat-option [value]="status">{{ status }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Tracking Number</mat-label>
+            <input matInput formControlName="trackingNumber" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Courier Name</mat-label>
+            <input matInput formControlName="courierName" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Remarks</mat-label>
+            <input matInput formControlName="remarks" />
+          </mat-form-field>
+          <button mat-flat-button color="primary" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Updating...' : 'Update Status' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+}

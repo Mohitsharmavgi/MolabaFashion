@@ -1,0 +1,55 @@
+<div class="toolbar">
+  <h1 class="page-title">Order Management</h1>
+</div>
+
+<div class="panel-card">
+  @if (loading()) {
+    <p class="text-secondary">Loading orders...</p>
+  } @else {
+    <table mat-table [dataSource]="orders()" class="mat-elevation-z0">
+      <ng-container matColumnDef="orderNumber">
+        <th mat-header-cell *matHeaderCellDef>Order #</th>
+        <td mat-cell *matCellDef="let o">{{ o.orderNumber }}</td>
+      </ng-container>
+      <ng-container matColumnDef="items">
+        <th mat-header-cell *matHeaderCellDef>Items</th>
+        <td mat-cell *matCellDef="let o">{{ o.itemCount }}</td>
+      </ng-container>
+      <ng-container matColumnDef="total">
+        <th mat-header-cell *matHeaderCellDef>Total</th>
+        <td mat-cell *matCellDef="let o">₹{{ o.grandTotal | number: '1.2-2' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="paymentStatus">
+        <th mat-header-cell *matHeaderCellDef>Payment</th>
+        <td mat-cell *matCellDef="let o">
+          <span class="status-chip" [class]="statusClass(o.paymentStatus)">{{ o.paymentStatus }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="orderStatus">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let o">
+          <span class="status-chip" [class]="statusClass(o.orderStatus)">{{ o.orderStatus }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="placedAt">
+        <th mat-header-cell *matHeaderCellDef>Placed</th>
+        <td mat-cell *matCellDef="let o">{{ o.placedAt | date: 'mediumDate' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let o">
+          <a mat-icon-button [routerLink]="[o.id]"><mat-icon>visibility</mat-icon></a>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator
+      [length]="totalElements()"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="onPageChange($event)" />
+  }
+</div>
