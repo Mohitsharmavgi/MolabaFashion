@@ -37,8 +37,14 @@ public class SecurityConfig {
             "/actuator/info"
     };
 
+    // Admin-only sub-paths within these (e.g. /brands/admin/all) still enforce their own
+    // @PreAuthorize authority check, so exposing the parent pattern here is safe.
     private static final String[] PUBLIC_GET_PATTERNS = {
-            "/files/**"
+            "/files/**",
+            "/categories/**",
+            "/subcategories/**",
+            "/brands/**",
+            "/products/**"
     };
 
     private final CustomUserDetailsService userDetailsService;
