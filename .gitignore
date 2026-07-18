@@ -13,6 +13,7 @@ backend/*.iml
 backend/.idea/
 backend/HELP.md
 backend/logs/
+backend/uploads/
 
 # ---- Frontend (Angular / Node) ----
 frontend/node_modules/
