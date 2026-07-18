@@ -15,7 +15,24 @@ spring:
     port: 1025
 
 app:
+  name: Suvastra
+  frontend-url: http://localhost:4200
   cors:
     allowed-origins: http://localhost:4200
   jwt:
     secret: test-only-secret-key-not-for-production-use-1234567890
+    access-token-expiration-ms: 900000
+    refresh-token-expiration-ms: 604800000
+    issuer: suvastra-ecommerce
+  otp:
+    expiration-minutes: 10
+    max-attempts: 5
+  uploads:
+    directory: ./target/test-uploads
+    base-url: http://localhost:8080/api/files
+  razorpay:
+    key-id: rzp_test_placeholder_key_id
+    key-secret: placeholder_key_secret
+  mail:
+    from-address: no-reply@suvastra.local
+    from-name: Suvastra
