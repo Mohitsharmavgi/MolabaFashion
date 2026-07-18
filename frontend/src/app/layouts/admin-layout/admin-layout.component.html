@@ -1,0 +1,36 @@
+<mat-toolbar color="primary" class="admin-toolbar">
+  <button mat-icon-button (click)="toggleSidenav()" aria-label="Toggle sidebar">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="admin-brand">Suvastra Admin</span>
+  <span class="spacer"></span>
+  <span class="admin-user">{{ authService.currentUser()?.fullName }} &middot; {{ authService.currentUser()?.role }}</span>
+  <a mat-icon-button routerLink="/" target="_blank" matTooltip="View storefront" aria-label="View storefront">
+    <mat-icon>storefront</mat-icon>
+  </a>
+  <button mat-icon-button (click)="logout()" aria-label="Logout">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="admin-container">
+  <mat-sidenav mode="side" [opened]="sidenavOpen()" class="admin-sidenav">
+    @for (group of navGroups; track group.label) {
+      <div class="nav-group">
+        <div class="nav-group-label">{{ group.label }}</div>
+        <mat-nav-list>
+          @for (item of group.items; track item.link) {
+            <a mat-list-item [routerLink]="item.link" routerLinkActive="active-link">
+              <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+              <span matListItemTitle>{{ item.label }}</span>
+            </a>
+          }
+        </mat-nav-list>
+      </div>
+    }
+  </mat-sidenav>
+
+  <mat-sidenav-content class="admin-content">
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

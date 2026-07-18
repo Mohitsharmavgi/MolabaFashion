@@ -1,0 +1,62 @@
+<footer class="site-footer">
+  <div class="newsletter-band">
+    <div class="container newsletter-inner">
+      <div>
+        <h3>Join the Suvastra Circle</h3>
+        <p>Be first to know about new arrivals, festive collections and member-only offers.</p>
+      </div>
+      <form #newsletterForm="ngForm" (ngSubmit)="subscribe(newsletterForm)" class="newsletter-form">
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email address"
+          required
+          email
+          [(ngModel)]="newsletterEmail"
+          #emailField="ngModel" />
+        <button mat-flat-button color="primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container footer-grid">
+    <div class="footer-col brand-col">
+      <div class="brand">Suvastra</div>
+      <p>Premium ethnic fashion — hand-embroidered kurtas, sarees, and festive wear for the whole family.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a routerLink="/shop/women">Women</a>
+      <a routerLink="/shop/men">Men</a>
+      <a routerLink="/shop/kids">Kids</a>
+      <a routerLink="/new-arrivals">New Arrivals</a>
+      <a routerLink="/best-sellers">Best Sellers</a>
+      <a routerLink="/offers">Offers</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <a routerLink="/contact-us">Contact Us</a>
+      <a routerLink="/faq">FAQ</a>
+      <a routerLink="/track-order">Track Order</a>
+      <a routerLink="/return-policy">Return &amp; Exchange</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a routerLink="/about-us">About Us</a>
+      <a routerLink="/privacy-policy">Privacy Policy</a>
+      <a routerLink="/terms-conditions">Terms &amp; Conditions</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>&copy; {{ currentYear }} Suvastra. All rights reserved.</span>
+    <div class="socials">
+      <mat-icon aria-hidden="true">photo_camera</mat-icon>
+      <mat-icon aria-hidden="true">alternate_email</mat-icon>
+      <mat-icon aria-hidden="true">forum</mat-icon>
+    </div>
+  </div>
+</footer>

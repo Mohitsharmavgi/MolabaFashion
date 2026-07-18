@@ -1,0 +1,8 @@
+<span class="rating-stars" [class.md]="size === 'md'">
+  @for (icon of stars(); track $index) {
+    <mat-icon>{{ icon }}</mat-icon>
+  }
+  @if (showValue) {
+    <span class="rating-value">{{ ratingValue().toFixed(1) }}</span>
+  }
+</span>

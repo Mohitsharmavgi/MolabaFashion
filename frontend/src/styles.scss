@@ -1,0 +1,44 @@
+@use '@angular/material' as mat;
+@use 'styles/tokens';
+@use 'styles/reset';
+@use 'styles/utilities';
+
+@include mat.core();
+
+// Material's structural components (buttons, form fields, dialogs, etc.) use the closest
+// built-in M3 palette to our brand (warm rose ~ maroon/rani-pink); bespoke storefront UI
+// (header, hero, product cards) is styled directly from the CSS custom properties in
+// styles/_tokens.scss for exact brand colors.
+$suvastra-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$rose-palette,
+    tertiary: mat.$orange-palette,
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+:root {
+  @include mat.all-component-themes($suvastra-theme);
+}
+
+.toast-success, .toast-error, .toast-info {
+  .mdc-snackbar__label { color: #fff; }
+  .mat-mdc-snack-bar-action { color: #fff; }
+}
+
+.toast-success .mdc-snackbar__surface { background: var(--color-success) !important; }
+.toast-error .mdc-snackbar__surface { background: var(--color-error) !important; }
+.toast-info .mdc-snackbar__surface { background: var(--color-primary) !important; }
+
+// Global route-level fade-in for a touch of polish without a heavy animation library.
+.route-fade-in {
+  animation: routeFadeIn 0.25s ease-in;
+}
+
+@keyframes routeFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

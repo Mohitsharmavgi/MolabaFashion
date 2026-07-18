@@ -1,0 +1,44 @@
+<a class="product-card" [routerLink]="['/product', product.slug]">
+  <div class="image-wrap">
+    @if (product.primaryImageUrl) {
+      <img [src]="product.primaryImageUrl" [alt]="product.name" loading="lazy" />
+    } @else {
+      <div class="image-placeholder"><mat-icon>image</mat-icon></div>
+    }
+
+    <div class="badges">
+      @if (product.discountPercentage > 0) {
+        <span class="badge discount">{{ product.discountPercentage }}% OFF</span>
+      }
+      @if (product.newArrival) {
+        <span class="badge new">New</span>
+      }
+      @if (!product.inStock) {
+        <span class="badge out-of-stock">Out of Stock</span>
+      }
+    </div>
+
+    <button
+      mat-icon-button
+      class="wishlist-btn"
+      [class.active]="wishlisted"
+      (click)="onWishlistClick($event)"
+      [matTooltip]="wishlisted ? 'Remove from wishlist' : 'Add to wishlist'">
+      <mat-icon>{{ wishlisted ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </button>
+  </div>
+
+  <div class="info">
+    @if (product.brandName) {
+      <div class="brand">{{ product.brandName }}</div>
+    }
+    <div class="name">{{ product.name }}</div>
+    <app-rating-stars [rating]="product.avgRating" />
+    <div class="price-row">
+      <span class="price">₹{{ product.discountedPrice | number: '1.0-0' }}</span>
+      @if (product.discountPercentage > 0) {
+        <span class="mrp">₹{{ product.basePrice | number: '1.0-0' }}</span>
+      }
+    </div>
+  </div>
+</a>

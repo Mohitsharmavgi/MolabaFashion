@@ -1,0 +1,52 @@
+:root {
+  // Brand palette — warm maroon + saffron gold, inspired by premium ethnic-wear retail,
+  // built from scratch for Suvastra (no third-party brand assets referenced).
+  --color-primary: #7d1935;
+  --color-primary-dark: #5c1226;
+  --color-primary-light: #a3435c;
+  --color-accent: #c98a2e;
+  --color-accent-light: #e3b169;
+  --color-rani-pink: #d6336c;
+  --color-success: #2e7d4f;
+  --color-error: #c0392b;
+
+  --color-bg: #faf7f2;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f5eee6;
+  --color-text-primary: #2b2320;
+  --color-text-secondary: #6b5f58;
+  --color-text-on-primary: #ffffff;
+  --color-border: #e8ded2;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(43, 35, 32, 0.08);
+  --shadow-md: 0 4px 16px rgba(43, 35, 32, 0.10);
+  --shadow-lg: 0 12px 32px rgba(43, 35, 32, 0.14);
+
+  --header-height: 72px;
+  --container-max-width: 1280px;
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #1c1512;
+  --color-surface: #2a201b;
+  --color-surface-alt: #332821;
+  --color-text-primary: #f2e9e2;
+  --color-text-secondary: #c9bcb2;
+  --color-border: #43362e;
+}
