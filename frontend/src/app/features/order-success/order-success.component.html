@@ -1,0 +1,28 @@
+<div class="container py-8 success-page">
+  @if (loading()) {
+    <p class="text-secondary text-center">Loading your order...</p>
+  } @else {
+    @if (order(); as o) {
+      <div class="success-icon"><mat-icon>check_circle</mat-icon></div>
+      <h1>Thank you for your order!</h1>
+      <p class="subtitle">Your order has been placed successfully.</p>
+
+      <div class="order-card">
+        <div class="row"><span>Order Number</span><strong>{{ o.orderNumber }}</strong></div>
+        <div class="row"><span>Payment Method</span><strong>{{ o.paymentMethod }}</strong></div>
+        <div class="row"><span>Payment Status</span><strong>{{ o.paymentStatus }}</strong></div>
+        <div class="row"><span>Grand Total</span><strong>₹{{ o.grandTotal | number: '1.2-2' }}</strong></div>
+      </div>
+
+      <div class="actions">
+        <a mat-flat-button color="primary" [routerLink]="['/account/orders', o.id]">View Order Details</a>
+        <a mat-stroked-button routerLink="/shop">Continue Shopping</a>
+      </div>
+    } @else {
+      <p class="text-center">We couldn't find that order.</p>
+      <div class="actions">
+        <a mat-flat-button color="primary" routerLink="/">Back to Home</a>
+      </div>
+    }
+  }
+</div>

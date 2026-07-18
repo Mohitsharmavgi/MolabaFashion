@@ -1,0 +1,116 @@
+<div class="container py-6">
+  <h1 class="page-title">Shopping Cart</h1>
+
+  @if (loading()) {
+    <p class="text-secondary">Loading your cart...</p>
+  } @else if (cart()) {
+    @let c = cart()!;
+    @if (c.items.length === 0 && c.savedForLater.length === 0) {
+      <app-empty-state
+        icon="shopping_bag"
+        title="Your cart is empty"
+        message="Looks like you haven't added anything yet. Start exploring our collections."
+        actionLabel="Continue Shopping"
+        actionLink="/shop" />
+    } @else {
+      <div class="cart-layout">
+        <div class="cart-items">
+          @if (c.items.length) {
+            @for (item of c.items; track item.itemId) {
+              <div class="cart-item">
+                @if (item.primaryImageUrl) {
+                  <img [src]="item.primaryImageUrl" [alt]="item.productName" class="item-image" />
+                } @else {
+                  <div class="item-image placeholder"></div>
+                }
+                <div class="item-info">
+                  <a [routerLink]="['/product', item.slug]" class="item-name">{{ item.productName }}</a>
+                  <div class="item-meta">{{ item.color }} / {{ item.size }}</div>
+                  @if (!item.inStock) {
+                    <div class="stock-warning">Out of stock</div>
+                  } @else if (item.availableQuantity <= 5) {
+                    <div class="stock-warning">Only {{ item.availableQuantity }} left</div>
+                  }
+                  <div class="item-actions">
+                    <button type="button" (click)="saveForLater(item.itemId)">Save for later</button>
+                    <button type="button" (click)="removeItem(item.itemId)">Remove</button>
+                  </div>
+                </div>
+                <div class="item-qty">
+                  <app-quantity-selector
+                    [value]="item.quantity"
+                    [max]="item.availableQuantity || 10"
+                    (valueChange)="updateQuantity(item.itemId, $event)" />
+                </div>
+                <div class="item-total">₹{{ item.lineTotal | number: '1.0-0' }}</div>
+              </div>
+            }
+          }
+
+          @if (c.savedForLater.length) {
+            <h3 class="saved-title">Saved For Later ({{ c.savedForLater.length }})</h3>
+            @for (item of c.savedForLater; track item.itemId) {
+              <div class="cart-item saved">
+                @if (item.primaryImageUrl) {
+                  <img [src]="item.primaryImageUrl" [alt]="item.productName" class="item-image" />
+                } @else {
+                  <div class="item-image placeholder"></div>
+                }
+                <div class="item-info">
+                  <a [routerLink]="['/product', item.slug]" class="item-name">{{ item.productName }}</a>
+                  <div class="item-meta">{{ item.color }} / {{ item.size }}</div>
+                  <div class="item-actions">
+                    <button type="button" (click)="moveToCart(item.itemId)">Move to cart</button>
+                    <button type="button" (click)="removeItem(item.itemId)">Remove</button>
+                  </div>
+                </div>
+                <div class="item-total">₹{{ item.lineTotal | number: '1.0-0' }}</div>
+              </div>
+            }
+          }
+        </div>
+
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal ({{ c.totalItems }} items)</span>
+            <span>₹{{ c.subtotal | number: '1.0-0' }}</span>
+          </div>
+
+          @if (couponResult(); as coupon) {
+            <div class="summary-row discount">
+              <span>Coupon "{{ coupon.code }}"</span>
+              <span>-₹{{ coupon.discountAmount | number: '1.0-0' }}
+                <button type="button" class="remove-coupon" (click)="removeCoupon()">&times;</button>
+              </span>
+            </div>
+          } @else {
+            <div class="coupon-box">
+              <mat-form-field appearance="outline">
+                <mat-label>Coupon code</mat-label>
+                <input matInput [(ngModel)]="couponCode" placeholder="e.g. WELCOME10" />
+              </mat-form-field>
+              <button mat-stroked-button [disabled]="validatingCoupon()" (click)="applyCoupon()">Apply</button>
+            </div>
+          }
+
+          <div class="summary-row total">
+            <span>Estimated Total</span>
+            <span>₹{{ (c.subtotal - (couponResult()?.discountAmount ?? 0)) | number: '1.0-0' }}</span>
+          </div>
+          <p class="tax-note">Shipping and GST calculated at checkout</p>
+
+          <button
+            mat-flat-button
+            color="primary"
+            class="checkout-btn"
+            [disabled]="!c.items.length"
+            (click)="proceedToCheckout()">
+            Proceed to Checkout
+          </button>
+          <a routerLink="/shop" class="continue-link">Continue Shopping</a>
+        </div>
+      </div>
+    }
+  }
+</div>

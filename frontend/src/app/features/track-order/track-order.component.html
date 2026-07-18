@@ -1,0 +1,53 @@
+<div class="container py-7 track-page">
+  <h1 class="section-title">Track Your Order</h1>
+  <p class="section-subtitle">Enter your order number and registered mobile number to check status.</p>
+
+  <form [formGroup]="form" (ngSubmit)="search()" class="track-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Order Number</mat-label>
+      <input matInput formControlName="orderNumber" placeholder="e.g. SUV20260115000001" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Mobile Number</mat-label>
+      <input matInput formControlName="phone" maxlength="10" />
+    </mat-form-field>
+    <button mat-flat-button color="primary" type="submit" [disabled]="searching()">
+      {{ searching() ? 'Searching...' : 'Track Order' }}
+    </button>
+  </form>
+
+  @if (notFound()) {
+    <p class="not-found">No order found matching that order number and phone number.</p>
+  }
+
+  @if (order(); as order) {
+    <div class="order-result">
+      <div class="result-header">
+        <div>
+          <h3>Order #{{ order.orderNumber }}</h3>
+          <p class="text-secondary">Placed on {{ order.placedAt | date: 'mediumDate' }}</p>
+        </div>
+        <span class="status-badge">{{ order.orderStatus }}</span>
+      </div>
+
+      <div class="timeline">
+        @for (entry of order.statusHistory; track entry.changedAt) {
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div>
+              <strong>{{ entry.status }}</strong>
+              @if (entry.remarks) { <p>{{ entry.remarks }}</p> }
+              <span class="time">{{ entry.changedAt | date: 'medium' }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (order.trackingNumber) {
+        <p class="courier-info">
+          Courier: {{ order.courierName }} &middot; Tracking No: {{ order.trackingNumber }}
+        </p>
+      }
+    </div>
+  }
+</div>

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { adminGuard } from './core/guards/admin.guard';
+import { authGuard } from './core/guards/auth.guard';
 
 const shopComponent = () => import('./features/shop/shop.component').then((m) => m.ShopComponent);
 const productDetailComponent = () =>
@@ -30,6 +31,29 @@ export const routes: Routes = [
       { path: 'new-arrivals', loadComponent: shopComponent, data: { title: 'New Arrivals', filters: { newArrival: true } } },
       { path: 'best-sellers', loadComponent: shopComponent, data: { title: 'Best Sellers', filters: { bestSeller: true } } },
       { path: 'product/:slug', loadComponent: productDetailComponent, title: 'Product | Suvastra' },
+      {
+        path: 'cart',
+        canActivate: [authGuard],
+        loadComponent: () => import('./features/cart/cart.component').then((m) => m.CartComponent),
+        title: 'Cart | Suvastra',
+      },
+      {
+        path: 'checkout',
+        canActivate: [authGuard],
+        loadComponent: () => import('./features/checkout/checkout.component').then((m) => m.CheckoutComponent),
+        title: 'Checkout | Suvastra',
+      },
+      {
+        path: 'order-success/:orderId',
+        canActivate: [authGuard],
+        loadComponent: () => import('./features/order-success/order-success.component').then((m) => m.OrderSuccessComponent),
+        title: 'Order Confirmed | Suvastra',
+      },
+      {
+        path: 'track-order',
+        loadComponent: () => import('./features/track-order/track-order.component').then((m) => m.TrackOrderComponent),
+        title: 'Track Order | Suvastra',
+      },
       { path: '**', loadComponent: () => import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent) },
     ],
   },

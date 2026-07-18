@@ -1,0 +1,169 @@
+<div class="container py-6">
+  <h1 class="page-title">Checkout</h1>
+
+  @if (loading()) {
+    <p class="text-secondary">Loading checkout details...</p>
+  } @else {
+    <div class="checkout-layout">
+      <div class="checkout-main">
+        <!-- Shipping Address -->
+        <section class="checkout-section">
+          <h2>1. Shipping Address</h2>
+
+          @if (addresses().length) {
+            <mat-radio-group [(ngModel)]="selectedShippingId" class="address-list">
+              @for (address of addresses(); track address.id) {
+                <label class="address-card">
+                  <mat-radio-button [value]="address.id" />
+                  <div class="address-body">
+                    <strong>{{ address.fullName }}</strong> &middot; {{ address.phone }}
+                    <p>{{ address.addressLine1 }}, {{ address.addressLine2 }}</p>
+                    <p>{{ address.city }}, {{ address.state }} - {{ address.postalCode }}</p>
+                  </div>
+                </label>
+              }
+            </mat-radio-group>
+          }
+
+          @if (!showNewAddressForm()) {
+            <button mat-stroked-button type="button" (click)="showNewAddressForm.set(true)">
+              <mat-icon>add</mat-icon> Add New Address
+            </button>
+          } @else {
+            <form [formGroup]="addressForm" (ngSubmit)="saveNewAddress()" class="address-form">
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Full Name</mat-label>
+                  <input matInput formControlName="fullName" />
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Phone</mat-label>
+                  <input matInput formControlName="phone" maxlength="10" />
+                </mat-form-field>
+              </div>
+              <mat-form-field appearance="outline">
+                <mat-label>Address Line 1</mat-label>
+                <input matInput formControlName="addressLine1" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Address Line 2 (optional)</mat-label>
+                <input matInput formControlName="addressLine2" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Landmark (optional)</mat-label>
+                <input matInput formControlName="landmark" />
+              </mat-form-field>
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>City</mat-label>
+                  <input matInput formControlName="city" />
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>State</mat-label>
+                  <input matInput formControlName="state" />
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Postal Code</mat-label>
+                  <input matInput formControlName="postalCode" maxlength="6" />
+                </mat-form-field>
+              </div>
+              <div class="form-actions">
+                <button mat-button type="button" (click)="showNewAddressForm.set(false)">Cancel</button>
+                <button mat-flat-button color="primary" type="submit" [disabled]="savingAddress()">Save Address</button>
+              </div>
+            </form>
+          }
+        </section>
+
+        <!-- Billing Address -->
+        <section class="checkout-section">
+          <h2>2. Billing Address</h2>
+          <label class="checkbox-row">
+            <input type="checkbox" [(ngModel)]="billingSameAsShipping" />
+            Same as shipping address
+          </label>
+
+          @if (!billingSameAsShipping) {
+            <mat-radio-group [(ngModel)]="selectedBillingId" class="address-list">
+              @for (address of addresses(); track address.id) {
+                <label class="address-card">
+                  <mat-radio-button [value]="address.id" />
+                  <div class="address-body">
+                    <strong>{{ address.fullName }}</strong> &middot; {{ address.phone }}
+                    <p>{{ address.addressLine1 }}, {{ address.city }}, {{ address.state }} - {{ address.postalCode }}</p>
+                  </div>
+                </label>
+              }
+            </mat-radio-group>
+          }
+        </section>
+
+        <!-- Payment Method -->
+        <section class="checkout-section">
+          <h2>3. Payment Method</h2>
+          <mat-radio-group [(ngModel)]="paymentMethod" class="payment-list">
+            <label class="payment-option">
+              <mat-radio-button value="COD" /> Cash on Delivery
+            </label>
+            <label class="payment-option">
+              <mat-radio-button value="UPI" /> UPI
+            </label>
+            <label class="payment-option">
+              <mat-radio-button value="CREDIT_CARD" /> Credit Card
+            </label>
+            <label class="payment-option">
+              <mat-radio-button value="DEBIT_CARD" /> Debit Card
+            </label>
+            <label class="payment-option">
+              <mat-radio-button value="NET_BANKING" /> Net Banking
+            </label>
+            <label class="payment-option">
+              <mat-radio-button value="WALLET" /> Wallet
+            </label>
+          </mat-radio-group>
+        </section>
+
+        <section class="checkout-section">
+          <h2>4. Order Notes (optional)</h2>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Any delivery instructions?</mat-label>
+            <textarea matInput rows="2" [(ngModel)]="customerNotes"></textarea>
+          </mat-form-field>
+        </section>
+      </div>
+
+      <div class="checkout-summary">
+        <h3>Order Summary</h3>
+        @if (cartService.cart(); as cart) {
+          @for (item of cart.items; track item.itemId) {
+            <div class="summary-item">
+              <span>{{ item.productName }} ({{ item.color }}/{{ item.size }}) x{{ item.quantity }}</span>
+              <span>₹{{ item.lineTotal | number: '1.0-0' }}</span>
+            </div>
+          }
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₹{{ cart.subtotal | number: '1.0-0' }}</span>
+          </div>
+          @if (checkoutDraft.couponCode()) {
+            <div class="summary-row discount">
+              <span>Coupon ({{ checkoutDraft.couponCode() }})</span>
+              <span>Applied at confirmation</span>
+            </div>
+          }
+          <p class="tax-note">Final GST and shipping charges will be calculated and shown on your order confirmation.</p>
+        }
+
+        <button
+          mat-flat-button
+          color="primary"
+          class="place-order-btn"
+          [disabled]="placingOrder() || !selectedShippingId"
+          (click)="placeOrder()">
+          {{ placingOrder() ? 'Processing...' : 'Place Order' }}
+        </button>
+        <a routerLink="/cart" class="back-link">&larr; Back to Cart</a>
+      </div>
+    </div>
+  }
+</div>

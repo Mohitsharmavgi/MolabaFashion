@@ -9,3 +9,4 @@ export * from './order.model';
 export * from './review.model';
 export * from './banner.model';
 export * from './notification.model';
+export * from './payment.model';
