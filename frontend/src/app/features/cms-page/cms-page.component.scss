@@ -1,0 +1,29 @@
+.cms-page {
+  max-width: 860px;
+
+  h1 {
+    margin-bottom: var(--space-5);
+  }
+}
+
+.cms-content {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+
+  ::ng-deep {
+    h2, h3 {
+      color: var(--color-text-primary);
+      margin-top: var(--space-6);
+    }
+
+    p {
+      margin-bottom: var(--space-4);
+    }
+
+    ul, ol {
+      list-style: disc;
+      padding-left: var(--space-5);
+      margin-bottom: var(--space-4);
+    }
+  }
+}

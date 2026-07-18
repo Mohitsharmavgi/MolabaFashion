@@ -1,0 +1,58 @@
+<div class="container py-7 contact-page">
+  <h1 class="section-title">Get in Touch</h1>
+  <p class="section-subtitle">Questions about an order, sizing, or anything else? We're happy to help.</p>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="info-item">
+        <mat-icon>email</mat-icon>
+        <div>
+          <strong>Email</strong>
+          <p>support&#64;suvastra.local</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <mat-icon>call</mat-icon>
+        <div>
+          <strong>Phone</strong>
+          <p>+91-1800-123-4567</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <mat-icon>schedule</mat-icon>
+        <div>
+          <strong>Support Hours</strong>
+          <p>Mon - Sat, 10 AM - 7 PM IST</p>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="contact-form">
+      @if (submitted()) {
+        <div class="success-banner">
+          <mat-icon>check_circle</mat-icon>
+          Thanks! Your message has been received.
+        </div>
+      }
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Your Name</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" formControlName="email" />
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Subject</mat-label>
+        <input matInput formControlName="subject" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Message</mat-label>
+        <textarea matInput rows="5" formControlName="message"></textarea>
+      </mat-form-field>
+      <button mat-flat-button color="primary" type="submit">Send Message</button>
+    </form>
+  </div>
+</div>

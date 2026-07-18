@@ -1,0 +1,14 @@
+<div class="container py-6 cms-page">
+  @if (loading()) {
+    <p class="text-secondary">Loading...</p>
+  } @else if (notFound()) {
+    <p class="text-secondary">This page could not be found.</p>
+  } @else {
+    @if (page()) {
+      @let p = page()!;
+      <app-breadcrumb [items]="[{ label: p.title }]" />
+      <h1>{{ p.title }}</h1>
+      <div class="cms-content" [innerHTML]="p.content"></div>
+    }
+  }
+</div>

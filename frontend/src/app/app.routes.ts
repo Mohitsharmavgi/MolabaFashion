@@ -5,6 +5,7 @@ import { authGuard } from './core/guards/auth.guard';
 const shopComponent = () => import('./features/shop/shop.component').then((m) => m.ShopComponent);
 const productDetailComponent = () =>
   import('./features/product-detail/product-detail.component').then((m) => m.ProductDetailComponent);
+const cmsPageComponent = () => import('./features/cms-page/cms-page.component').then((m) => m.CmsPageComponent);
 
 export const routes: Routes = [
   {
@@ -59,6 +60,16 @@ export const routes: Routes = [
         canActivate: [authGuard],
         loadChildren: () => import('./features/account/account.routes').then((m) => m.ACCOUNT_ROUTES),
       },
+      {
+        path: 'contact-us',
+        loadComponent: () => import('./features/contact-us/contact-us.component').then((m) => m.ContactUsComponent),
+        title: 'Contact Us | Suvastra',
+      },
+      { path: 'about-us', loadComponent: cmsPageComponent, data: { slug: 'about-us' }, title: 'About Us | Suvastra' },
+      { path: 'faq', loadComponent: cmsPageComponent, data: { slug: 'faq' }, title: 'FAQ | Suvastra' },
+      { path: 'privacy-policy', loadComponent: cmsPageComponent, data: { slug: 'privacy-policy' }, title: 'Privacy Policy | Suvastra' },
+      { path: 'terms-conditions', loadComponent: cmsPageComponent, data: { slug: 'terms-conditions' }, title: 'Terms & Conditions | Suvastra' },
+      { path: 'return-policy', loadComponent: cmsPageComponent, data: { slug: 'return-policy' }, title: 'Return Policy | Suvastra' },
       { path: '**', loadComponent: () => import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent) },
     ],
   },
