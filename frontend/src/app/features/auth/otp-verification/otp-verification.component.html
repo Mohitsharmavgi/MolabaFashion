@@ -1,0 +1,24 @@
+<div class="auth-card">
+  <h2>Verify your {{ contextLabel }}</h2>
+  <p class="subtitle">We've sent a 6-digit verification code to <strong>{{ target }}</strong>.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Verification code</mat-label>
+      <input matInput formControlName="otp" maxlength="6" autocomplete="one-time-code" />
+      @if (form.get('otp')?.touched && form.get('otp')?.invalid) {
+        <mat-error>Enter the 6-digit code</mat-error>
+      }
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit" class="submit-btn" [disabled]="submitting()">
+      {{ submitting() ? 'Verifying...' : 'Verify' }}
+    </button>
+
+    <p class="helper-text text-center">
+      Didn't receive the code?
+      <a role="button" tabindex="0" (click)="resend()" (keyup.enter)="resend()">{{ resending() ? 'Sending...' : 'Resend code' }}</a>
+    </p>
+    <p class="helper-text text-center"><a routerLink="/">Skip for now</a></p>
+  </form>
+</div>

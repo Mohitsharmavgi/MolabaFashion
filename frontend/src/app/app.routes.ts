@@ -10,6 +10,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
   {
+    path: 'auth',
+    loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
+  },
+  {
     path: '',
     loadComponent: () =>
       import('./layouts/customer-layout/customer-layout.component').then((m) => m.CustomerLayoutComponent),

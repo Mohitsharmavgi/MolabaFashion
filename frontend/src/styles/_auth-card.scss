@@ -1,0 +1,60 @@
+// Shared visual language for the login/register/forgot-password/otp cards.
+@mixin auth-card {
+  width: 100%;
+  max-width: 420px;
+
+  h2 {
+    margin-bottom: var(--space-1);
+  }
+
+  .subtitle {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-5);
+
+    a {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+  }
+
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    mat-form-field {
+      width: 100%;
+    }
+  }
+
+  .form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+    font-size: 0.85rem;
+
+    a {
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+  }
+
+  .submit-btn {
+    height: 46px;
+    font-size: 1rem;
+  }
+
+  .name-row {
+    display: flex;
+    gap: var(--space-3);
+
+    mat-form-field { flex: 1; }
+  }
+
+  .helper-text {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    margin: var(--space-3) 0;
+  }
+}

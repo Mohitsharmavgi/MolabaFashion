@@ -1,0 +1,6 @@
+@use 'auth-card';
+
+.auth-card {
+  @include auth-card.auth-card;
+  max-width: 460px;
+}
