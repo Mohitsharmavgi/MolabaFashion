@@ -1,0 +1,46 @@
+<div class="toolbar">
+  <h1 class="page-title">Banner Management</h1>
+  <button mat-flat-button color="primary" (click)="openCreate()"><mat-icon>add</mat-icon> Add Banner</button>
+</div>
+
+<div class="panel-card">
+  @if (loading()) {
+    <p class="text-secondary">Loading banners...</p>
+  } @else {
+    <table mat-table [dataSource]="banners()" class="mat-elevation-z0">
+      <ng-container matColumnDef="preview">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let b"><img [src]="b.imageUrl" [alt]="b.title" class="thumb" /></td>
+      </ng-container>
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let b">{{ b.title }}<br /><span class="text-secondary">{{ b.subtitle }}</span></td>
+      </ng-container>
+      <ng-container matColumnDef="position">
+        <th mat-header-cell *matHeaderCellDef>Position</th>
+        <td mat-cell *matCellDef="let b">{{ b.position }}</td>
+      </ng-container>
+      <ng-container matColumnDef="displayOrder">
+        <th mat-header-cell *matHeaderCellDef>Order</th>
+        <td mat-cell *matCellDef="let b">{{ b.displayOrder }}</td>
+      </ng-container>
+      <ng-container matColumnDef="active">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let b">
+          <span class="status-chip" [class.active]="b.active" [class.inactive]="!b.active">
+            {{ b.active ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let b">
+          <button mat-icon-button (click)="openEdit(b)"><mat-icon>edit</mat-icon></button>
+          <button mat-icon-button color="warn" (click)="delete(b)"><mat-icon>delete</mat-icon></button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  }
+</div>

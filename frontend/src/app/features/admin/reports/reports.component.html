@@ -1,0 +1,41 @@
+<h1 class="page-title">Sales Analytics &amp; Reports</h1>
+
+@if (summary(); as s) {
+  <div class="summary-cards">
+    <div class="stat-card"><span class="label">Total Revenue</span><span class="value">₹{{ s.totalRevenue | number: '1.0-0' }}</span></div>
+    <div class="stat-card"><span class="label">Total Orders</span><span class="value">{{ s.totalOrders }}</span></div>
+    <div class="stat-card"><span class="label">Total Customers</span><span class="value">{{ s.totalCustomers }}</span></div>
+    <div class="stat-card"><span class="label">Total Products</span><span class="value">{{ s.totalProducts }}</span></div>
+  </div>
+}
+
+<div class="two-col">
+  <div class="chart-card">
+    <h3>Revenue Trend (12 Months)</h3>
+    <div class="chart-wrap">
+      <canvas baseChart [type]="salesChartType" [data]="salesChartData()" [options]="salesChartOptions"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <h3>Top 10 Products by Units Sold</h3>
+    <div class="chart-wrap">
+      <canvas baseChart [type]="productsChartType" [data]="productsChartData()" [options]="productsChartOptions"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="panel-card">
+  <h3>Top Products Detail</h3>
+  <table class="simple-table">
+    <thead><tr><th>#</th><th>Product</th><th>Units Sold</th></tr></thead>
+    <tbody>
+      @for (product of topProducts(); track product.productId; let i = $index) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.totalSold }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

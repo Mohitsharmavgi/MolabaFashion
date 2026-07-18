@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>{{ data ? 'Edit Banner' : 'Add Banner' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Subtitle</mat-label>
+      <input matInput formControlName="subtitle" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Image URL</mat-label>
+      <input matInput formControlName="imageUrl" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Link URL (optional)</mat-label>
+      <input matInput formControlName="linkUrl" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Position</mat-label>
+      <mat-select formControlName="position">
+        <mat-option value="HERO_SLIDER">Hero Slider</mat-option>
+        <mat-option value="CATEGORY_STRIP">Category Strip</mat-option>
+        <mat-option value="OFFER_SECTION">Offer Section</mat-option>
+        <mat-option value="FESTIVAL_COLLECTION">Festival Collection</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Display Order</mat-label>
+      <input matInput type="number" formControlName="displayOrder" />
+    </mat-form-field>
+    <mat-slide-toggle formControlName="active">Active</mat-slide-toggle>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit">Save</button>
+  </mat-dialog-actions>
+</form>

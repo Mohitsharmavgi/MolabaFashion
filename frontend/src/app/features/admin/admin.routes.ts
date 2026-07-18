@@ -72,4 +72,19 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./reviews/reviews-list.component').then((m) => m.ReviewsListComponent),
     title: 'Reviews | Suvastra Admin',
   },
+  {
+    path: 'banners',
+    loadComponent: () => import('./banners/banners-list.component').then((m) => m.BannersListComponent),
+    title: 'Banners | Suvastra Admin',
+  },
+  {
+    path: 'notifications',
+    loadComponent: () => import('./notifications/notification-broadcast.component').then((m) => m.NotificationBroadcastComponent),
+    title: 'Notifications | Suvastra Admin',
+  },
+  {
+    path: 'reports',
+    loadComponent: () => import('./reports/reports.component').then((m) => m.ReportsComponent),
+    title: 'Reports | Suvastra Admin',
+  },
 ];
