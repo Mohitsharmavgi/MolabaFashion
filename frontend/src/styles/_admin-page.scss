@@ -1,0 +1,65 @@
+@mixin admin-page {
+  .page-title {
+    margin-bottom: var(--space-5);
+    font-size: 1.5rem;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .search-field {
+    width: 320px;
+  }
+
+  .panel-card, .chart-card, .form-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+
+    h3 { margin-bottom: var(--space-4); font-size: 1.05rem; }
+  }
+
+  .simple-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+      text-align: left;
+      padding: var(--space-2) var(--space-3);
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.88rem;
+    }
+
+    th {
+      color: var(--color-text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .mat-mdc-table {
+    width: 100%;
+  }
+
+  .status-chip {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-alt);
+
+    &.active, &.approved, &.delivered, &.paid, &.confirmed { background: #e3f3e8; color: var(--color-success); }
+    &.inactive, &.rejected, &.cancelled, &.failed { background: #fbe6e3; color: var(--color-error); }
+    &.pending, &.requested { background: #fdf1de; color: var(--color-accent); }
+  }
+}

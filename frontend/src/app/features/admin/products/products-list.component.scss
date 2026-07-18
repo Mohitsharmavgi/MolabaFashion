@@ -1,0 +1,14 @@
+@use 'admin-page';
+
+:host {
+  @include admin-page.admin-page;
+  display: block;
+}
+
+.thumb {
+  width: 40px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+}

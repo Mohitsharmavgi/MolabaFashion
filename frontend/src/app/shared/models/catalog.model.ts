@@ -114,6 +114,102 @@ export interface ProductDetail {
   variants: ProductVariant[];
 }
 
+export interface CategoryRequest {
+  name: string;
+  description?: string;
+  imageUrl?: string;
+  icon?: string;
+  displayOrder: number;
+  active: boolean;
+}
+
+export interface SubcategoryRequest {
+  categoryId: number;
+  name: string;
+  description?: string;
+  imageUrl?: string;
+  displayOrder: number;
+  active: boolean;
+}
+
+export interface BrandRequest {
+  name: string;
+  logoUrl?: string;
+  description?: string;
+  active: boolean;
+}
+
+export interface ProductImageRequest {
+  imageUrl: string;
+  altText?: string;
+  displayOrder: number;
+  primary: boolean;
+  variantId?: number;
+}
+
+export interface ProductVariantRequest {
+  color: string;
+  colorHex?: string;
+  size: string;
+  sku?: string;
+  barcode?: string;
+  priceOverride?: number;
+  active: boolean;
+  initialStock: number;
+}
+
+export interface ProductRequest {
+  name: string;
+  description?: string;
+  shortDescription?: string;
+  categoryId: number;
+  subcategoryId?: number;
+  brandId?: number;
+  gender: ProductGender;
+  basePrice: number;
+  discountPercentage: number;
+  gstRate: number;
+  sku: string;
+  barcode?: string;
+  material?: string;
+  careInstructions?: string;
+  featured: boolean;
+  trending: boolean;
+  newArrival: boolean;
+  bestSeller: boolean;
+  festivalSpecial: boolean;
+  active: boolean;
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
+  tags?: string[];
+  images?: ProductImageRequest[];
+  variants?: ProductVariantRequest[];
+}
+
+export interface InventoryEntry {
+  id: number;
+  productVariantId: number;
+  productName: string;
+  sku: string;
+  color: string;
+  size: string;
+  quantity: number;
+  reservedQuantity: number;
+  availableQuantity: number;
+  reorderLevel: number;
+  warehouseLocation?: string;
+  lastRestockedAt?: string;
+  updatedAt: string;
+}
+
+export interface InventoryAdjustRequest {
+  quantityChange: number;
+  remarks?: string;
+  reorderLevel?: number;
+  warehouseLocation?: string;
+}
+
 export interface ProductSearchParams {
   category?: string;
   subcategory?: string;

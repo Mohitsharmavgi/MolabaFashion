@@ -1,0 +1,71 @@
+<h1 class="page-title">Dashboard</h1>
+
+@if (summary(); as s) {
+  <div class="summary-cards">
+    <div class="stat-card">
+      <span class="label">Total Revenue</span>
+      <span class="value">₹{{ s.totalRevenue | number: '1.0-0' }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="label">Total Orders</span>
+      <span class="value">{{ s.totalOrders }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="label">Total Customers</span>
+      <span class="value">{{ s.totalCustomers }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="label">Total Products</span>
+      <span class="value">{{ s.totalProducts }}</span>
+    </div>
+    <div class="stat-card" [class.warn]="s.lowStockCount > 0">
+      <span class="label">Low Stock Items</span>
+      <span class="value">{{ s.lowStockCount }}</span>
+    </div>
+  </div>
+}
+
+<div class="chart-card">
+  <h3>Monthly Sales (Last 12 Months)</h3>
+  <div class="chart-wrap">
+    <canvas baseChart [type]="chartType" [data]="chartData()" [options]="chartOptions"></canvas>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="panel-card">
+    <h3>Top Selling Products</h3>
+    <table class="simple-table">
+      <thead><tr><th>Product</th><th>Units Sold</th></tr></thead>
+      <tbody>
+        @for (product of topProducts(); track product.productId) {
+          <tr>
+            <td><a [routerLink]="['/product', product.slug]" target="_blank">{{ product.name }}</a></td>
+            <td>{{ product.totalSold }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="2" class="text-secondary">No sales data yet.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel-card">
+    <h3>Recent Orders</h3>
+    <table class="simple-table">
+      <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead>
+      <tbody>
+        @for (order of recentOrders(); track order.orderId) {
+          <tr>
+            <td><a [routerLink]="['/admin/orders', order.orderId]">{{ order.orderNumber }}</a></td>
+            <td>{{ order.customerName }}</td>
+            <td>{{ order.orderStatus }}</td>
+            <td>₹{{ order.grandTotal | number: '1.0-0' }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="text-secondary">No orders yet.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
