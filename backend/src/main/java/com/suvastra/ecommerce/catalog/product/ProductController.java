@@ -50,7 +50,7 @@ public class ProductController {
             @RequestParam(required = false) BigDecimal minPrice,
             @RequestParam(required = false) BigDecimal maxPrice,
             @RequestParam(required = false) String color,
-            @RequestParam(required = false) String size,
+            @RequestParam(required = false, name = "variantSize") String size,
             @RequestParam(required = false) BigDecimal minRating,
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Boolean featured,

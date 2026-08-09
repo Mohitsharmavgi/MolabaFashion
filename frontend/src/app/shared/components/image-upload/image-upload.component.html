@@ -1,0 +1,39 @@
+<div class="image-upload">
+  <div class="preview" [class.empty]="!displayUrl()">
+    @if (displayUrl()) {
+      <img [src]="displayUrl()" alt="" />
+      @if (uploading()) {
+        <div class="uploading-overlay">
+          <mat-spinner diameter="28"></mat-spinner>
+        </div>
+      } @else {
+        <button type="button" mat-icon-button class="clear-btn" (click)="clear()" [disabled]="disabled()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    } @else {
+      <mat-icon>image</mat-icon>
+    }
+  </div>
+
+  <div class="controls">
+    <input
+      #fileInput
+      type="file"
+      accept="image/png,image/jpeg,image/webp,image/gif"
+      hidden
+      (change)="onFileSelected($event)"
+      [disabled]="uploading() || disabled()" />
+    <button type="button" mat-stroked-button (click)="fileInput.click()" [disabled]="uploading() || disabled()">
+      <mat-icon>upload</mat-icon> {{ uploading() ? 'Uploading...' : (value() ? 'Change Image' : 'Upload Image') }}
+    </button>
+    <span class="or-divider">or paste a URL</span>
+    <input
+      type="text"
+      class="url-input"
+      placeholder="https://..."
+      [ngModel]="value()"
+      (ngModelChange)="onUrlInput($event)"
+      [disabled]="uploading() || disabled()" />
+  </div>
+</div>

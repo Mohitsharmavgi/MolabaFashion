@@ -50,7 +50,7 @@ export class CatalogService {
     if (criteria.minPrice != null) params = params.set('minPrice', criteria.minPrice);
     if (criteria.maxPrice != null) params = params.set('maxPrice', criteria.maxPrice);
     if (criteria.color) params = params.set('color', criteria.color);
-    if (criteria.size) params = params.set('size', criteria.size);
+    if (criteria.size) params = params.set('variantSize', criteria.size);
     if (criteria.minRating != null) params = params.set('minRating', criteria.minRating);
     if (criteria.keyword) params = params.set('keyword', criteria.keyword);
     if (criteria.featured != null) params = params.set('featured', criteria.featured);

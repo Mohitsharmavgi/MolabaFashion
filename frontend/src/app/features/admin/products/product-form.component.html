@@ -155,16 +155,13 @@
             }
           </div>
           <div class="quick-add">
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>New Image URL</mat-label>
-              <input matInput [(ngModel)]="newImageUrl" [ngModelOptions]="{ standalone: true }" />
-            </mat-form-field>
+            <app-image-upload [(ngModel)]="newImageUrl" [ngModelOptions]="{ standalone: true }" subfolder="products" />
             <button mat-stroked-button (click)="addImageToExisting()">Add Image</button>
           </div>
         } @else {
           @for (row of newImages.controls; track $index; let i = $index) {
             <div class="new-row" [formGroup]="row">
-              <mat-form-field appearance="outline"><mat-label>Image URL</mat-label><input matInput formControlName="imageUrl" /></mat-form-field>
+              <app-image-upload formControlName="imageUrl" subfolder="products" />
               <mat-form-field appearance="outline"><mat-label>Alt Text</mat-label><input matInput formControlName="altText" /></mat-form-field>
               <label><input type="checkbox" formControlName="primary" /> Primary</label>
               <button mat-icon-button color="warn" type="button" (click)="removeNewImageRow(i)"><mat-icon>close</mat-icon></button>

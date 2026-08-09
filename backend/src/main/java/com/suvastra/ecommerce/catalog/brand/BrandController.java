@@ -45,7 +45,7 @@ public class BrandController {
     }
 
     @GetMapping("/admin/all")
-    @PreAuthorize("hasAuthority('BRAND_MANAGE')")
+    @PreAuthorize("hasAnyAuthority('BRAND_MANAGE', 'PRODUCT_CREATE', 'PRODUCT_UPDATE')")
     @Operation(summary = "[Admin] List all brands including inactive ones")
     public ResponseEntity<ApiResponse<PageResponse<BrandResponse>>> listAllForAdmin(
             @RequestParam(required = false) String search,

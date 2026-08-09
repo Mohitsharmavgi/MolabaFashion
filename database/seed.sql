@@ -17,7 +17,8 @@ SET FOREIGN_KEY_CHECKS = 0;
 INSERT INTO `roles` (`id`, `name`, `description`) VALUES
     (1, 'ADMIN',    'Full system access'),
     (2, 'CUSTOMER', 'Storefront shopper'),
-    (3, 'EMPLOYEE', 'Limited back-office access (orders, inventory)');
+    (3, 'EMPLOYEE', 'Limited back-office access (orders, inventory)'),
+    (4, 'SELLER',   'Manages own catalog, inventory, and orders');
 
 INSERT INTO `permissions` (`id`, `name`, `module`, `description`) VALUES
     (1,  'PRODUCT_VIEW',        'PRODUCT',      'View products'),
@@ -47,6 +48,9 @@ SELECT 1, `id` FROM `permissions`;
 INSERT INTO `role_permissions` (`role_id`, `permission_id`) VALUES
     (3, 1), (3, 7), (3, 8), (3, 9), (3, 14);
 
+INSERT INTO `role_permissions` (`role_id`, `permission_id`) VALUES
+    (4, 1), (4, 2), (4, 3), (4, 4), (4, 7), (4, 8), (4, 9), (4, 14);
+
 -- ----------------------------------------------------------------------------
 -- Users  (all seed passwords = "password")
 -- ----------------------------------------------------------------------------
@@ -69,33 +73,33 @@ VALUES
 -- ----------------------------------------------------------------------------
 -- Brands (original placeholder brand names)
 -- ----------------------------------------------------------------------------
-INSERT INTO `brands` (`id`, `name`, `slug`, `description`, `is_active`) VALUES
-    (1, 'Aranya Loom',     'aranya-loom',     'Handcrafted ethnic weaves inspired by heritage textile traditions.', 1),
-    (2, 'Chandani Threads','chandani-threads','Contemporary silhouettes with a festive edge.', 1),
-    (3, 'Kesariya Weaves', 'kesariya-weaves', 'Premium fabrics with intricate embroidery work.', 1),
-    (4, 'Panchhi Ethnic',  'panchhi-ethnic',  'Everyday ethnic wear for the modern wardrobe.', 1),
-    (5, 'Rangrez Studio',  'rangrez-studio',  'Bold prints and colours for the festive season.', 1);
+INSERT INTO `brands` (`id`, `name`, `slug`, `logo_url`, `description`, `is_active`) VALUES
+    (1, 'Aranya Loom',     'aranya-loom',     'https://picsum.photos/seed/suvastra-brand-1/300/300', 'Handcrafted ethnic weaves inspired by heritage textile traditions.', 1),
+    (2, 'Chandani Threads','chandani-threads','https://picsum.photos/seed/suvastra-brand-2/300/300', 'Contemporary silhouettes with a festive edge.', 1),
+    (3, 'Kesariya Weaves', 'kesariya-weaves', 'https://picsum.photos/seed/suvastra-brand-3/300/300', 'Premium fabrics with intricate embroidery work.', 1),
+    (4, 'Panchhi Ethnic',  'panchhi-ethnic',  'https://picsum.photos/seed/suvastra-brand-4/300/300', 'Everyday ethnic wear for the modern wardrobe.', 1),
+    (5, 'Rangrez Studio',  'rangrez-studio',  'https://picsum.photos/seed/suvastra-brand-5/300/300', 'Bold prints and colours for the festive season.', 1);
 
 -- ----------------------------------------------------------------------------
 -- Categories & Subcategories
 -- ----------------------------------------------------------------------------
-INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `icon`, `display_order`, `is_active`) VALUES
-    (1, 'Women', 'women', 'Ethnic wear for women', 'woman', 1, 1),
-    (2, 'Men',   'men',   'Ethnic wear for men', 'man', 2, 1),
-    (3, 'Kids',  'kids',  'Ethnic wear for kids', 'child_care', 3, 1);
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `image_url`, `icon`, `display_order`, `is_active`) VALUES
+    (1, 'Women', 'women', 'Ethnic wear for women', 'https://picsum.photos/seed/suvastra-category-women/600/600', 'woman', 1, 1),
+    (2, 'Men',   'men',   'Ethnic wear for men', 'https://picsum.photos/seed/suvastra-category-men/600/600', 'man', 2, 1),
+    (3, 'Kids',  'kids',  'Ethnic wear for kids', 'https://picsum.photos/seed/suvastra-category-kids/600/600', 'child_care', 3, 1);
 
-INSERT INTO `subcategories` (`id`, `category_id`, `name`, `slug`, `description`, `display_order`, `is_active`) VALUES
-    (1, 1, 'Kurtas',      'women-kurtas',      'Everyday and festive kurtas', 1, 1),
-    (2, 1, 'Kurta Sets',  'women-kurta-sets',  'Coordinated kurta + bottom sets', 2, 1),
-    (3, 1, 'Sarees',      'women-sarees',      'Traditional and contemporary sarees', 3, 1),
-    (4, 1, 'Suits',       'women-suits',       'Salwar & churidar suit sets', 4, 1),
-    (5, 1, 'Dresses',     'women-dresses',     'Indo-western fusion dresses', 5, 1),
-    (6, 2, 'Kurtas',        'men-kurtas',        'Casual and festive kurtas', 1, 1),
-    (7, 2, 'Nehru Jackets', 'men-nehru-jackets', 'Layering jackets for festive occasions', 2, 1),
-    (8, 2, 'Sherwanis',     'men-sherwanis',     'Wedding & celebration sherwanis', 3, 1),
-    (9, 2, 'Ethnic Sets',   'men-ethnic-sets',   'Kurta-pyjama coordinated sets', 4, 1),
-    (10, 3, 'Girls Ethnic', 'kids-girls-ethnic', 'Ethnic wear for girls', 1, 1),
-    (11, 3, 'Boys Ethnic',  'kids-boys-ethnic',  'Ethnic wear for boys', 2, 1);
+INSERT INTO `subcategories` (`id`, `category_id`, `name`, `slug`, `description`, `image_url`, `display_order`, `is_active`) VALUES
+    (1, 1, 'Kurtas',      'women-kurtas',      'Everyday and festive kurtas', 'https://picsum.photos/seed/suvastra-subcategory-1/600/600', 1, 1),
+    (2, 1, 'Kurta Sets',  'women-kurta-sets',  'Coordinated kurta + bottom sets', 'https://picsum.photos/seed/suvastra-subcategory-2/600/600', 2, 1),
+    (3, 1, 'Sarees',      'women-sarees',      'Traditional and contemporary sarees', 'https://picsum.photos/seed/suvastra-subcategory-3/600/600', 3, 1),
+    (4, 1, 'Suits',       'women-suits',       'Salwar & churidar suit sets', 'https://picsum.photos/seed/suvastra-subcategory-4/600/600', 4, 1),
+    (5, 1, 'Dresses',     'women-dresses',     'Indo-western fusion dresses', 'https://picsum.photos/seed/suvastra-subcategory-5/600/600', 5, 1),
+    (6, 2, 'Kurtas',        'men-kurtas',        'Casual and festive kurtas', 'https://picsum.photos/seed/suvastra-subcategory-6/600/600', 1, 1),
+    (7, 2, 'Nehru Jackets', 'men-nehru-jackets', 'Layering jackets for festive occasions', 'https://picsum.photos/seed/suvastra-subcategory-7/600/600', 2, 1),
+    (8, 2, 'Sherwanis',     'men-sherwanis',     'Wedding & celebration sherwanis', 'https://picsum.photos/seed/suvastra-subcategory-8/600/600', 3, 1),
+    (9, 2, 'Ethnic Sets',   'men-ethnic-sets',   'Kurta-pyjama coordinated sets', 'https://picsum.photos/seed/suvastra-subcategory-9/600/600', 4, 1),
+    (10, 3, 'Girls Ethnic', 'kids-girls-ethnic', 'Ethnic wear for girls', 'https://picsum.photos/seed/suvastra-subcategory-10/600/600', 1, 1),
+    (11, 3, 'Boys Ethnic',  'kids-boys-ethnic',  'Ethnic wear for boys', 'https://picsum.photos/seed/suvastra-subcategory-11/600/600', 2, 1);
 
 -- ----------------------------------------------------------------------------
 -- Products
@@ -219,19 +223,19 @@ INSERT INTO `inventory` (`product_variant_id`, `quantity`, `reserved_quantity`, 
     (23, 40, 0, 10, 'WH-PUNE-A1'), (24, 32, 0, 10, 'WH-PUNE-A1');
 
 INSERT INTO `product_images` (`product_id`, `image_url`, `alt_text`, `display_order`, `is_primary`) VALUES
-    (1, '/assets/products/saffron-bloom-kurta-1.jpg', 'Saffron Bloom Embroidered Kurta front view', 1, 1),
-    (1, '/assets/products/saffron-bloom-kurta-2.jpg', 'Saffron Bloom Embroidered Kurta back view', 2, 0),
-    (2, '/assets/products/ivory-zari-saree-1.jpg', 'Ivory Zari Border Saree draped view', 1, 1),
-    (3, '/assets/products/rani-pink-anarkali-1.jpg', 'Rani Pink Anarkali Kurta Set', 1, 1),
-    (4, '/assets/products/mint-chikankari-suit-1.jpg', 'Mint Green Chikankari Suit', 1, 1),
-    (5, '/assets/products/indigo-wrap-dress-1.jpg', 'Indigo Fusion Wrap Dress', 1, 1),
-    (6, '/assets/products/charcoal-nehru-jacket-1.jpg', 'Charcoal Grey Nehru Jacket', 1, 1),
-    (7, '/assets/products/royal-blue-kurta-1.jpg', 'Royal Blue Silk Kurta', 1, 1),
-    (8, '/assets/products/maroon-sherwani-1.jpg', 'Maroon Wedding Sherwani', 1, 1),
-    (9, '/assets/products/beige-kurta-pyjama-1.jpg', 'Beige Kurta-Pyjama Set', 1, 1),
-    (10, '/assets/products/yellow-girls-lehenga-1.jpg', 'Sunshine Yellow Girls Lehenga', 1, 1),
-    (11, '/assets/products/blue-boys-kurta-1.jpg', 'Powder Blue Boys Kurta Set', 1, 1),
-    (12, '/assets/products/coral-georgette-kurti-1.jpg', 'Coral Printed Georgette Kurti', 1, 1);
+    (1, 'https://picsum.photos/seed/suvastra-product-1/700/900', 'Saffron Bloom Embroidered Kurta front view', 1, 1),
+    (1, 'https://picsum.photos/seed/suvastra-product-1-alt/700/900', 'Saffron Bloom Embroidered Kurta back view', 2, 0),
+    (2, 'https://picsum.photos/seed/suvastra-product-2/700/900', 'Ivory Zari Border Saree draped view', 1, 1),
+    (3, 'https://picsum.photos/seed/suvastra-product-3/700/900', 'Rani Pink Anarkali Kurta Set', 1, 1),
+    (4, 'https://picsum.photos/seed/suvastra-product-4/700/900', 'Mint Green Chikankari Suit', 1, 1),
+    (5, 'https://picsum.photos/seed/suvastra-product-5/700/900', 'Indigo Fusion Wrap Dress', 1, 1),
+    (6, 'https://picsum.photos/seed/suvastra-product-6/700/900', 'Charcoal Grey Nehru Jacket', 1, 1),
+    (7, 'https://picsum.photos/seed/suvastra-product-7/700/900', 'Royal Blue Silk Kurta', 1, 1),
+    (8, 'https://picsum.photos/seed/suvastra-product-8/700/900', 'Maroon Wedding Sherwani', 1, 1),
+    (9, 'https://picsum.photos/seed/suvastra-product-9/700/900', 'Beige Kurta-Pyjama Set', 1, 1),
+    (10, 'https://picsum.photos/seed/suvastra-product-10/700/900', 'Sunshine Yellow Girls Lehenga', 1, 1),
+    (11, 'https://picsum.photos/seed/suvastra-product-11/700/900', 'Powder Blue Boys Kurta Set', 1, 1),
+    (12, 'https://picsum.photos/seed/suvastra-product-12/700/900', 'Coral Printed Georgette Kurti', 1, 1);
 
 -- ----------------------------------------------------------------------------
 -- Coupons
@@ -288,10 +292,10 @@ INSERT INTO `settings` (`setting_key`, `setting_value`, `description`) VALUES
 -- Banners
 -- ----------------------------------------------------------------------------
 INSERT INTO `banners` (`title`, `subtitle`, `image_url`, `link_url`, `position`, `display_order`, `is_active`) VALUES
-    ('The Festive Edit', 'Hand-embroidered pieces for the celebration season', '/assets/banners/hero-festive-edit.jpg', '/collections/festive', 'HERO_SLIDER', 1, 1),
-    ('New Season, New Weaves', 'Fresh arrivals across kurtas, sarees & sets', '/assets/banners/hero-new-arrivals.jpg', '/new-arrivals', 'HERO_SLIDER', 2, 1),
-    ('Everyday Ethnic', 'Comfortable co-ords for daily wear', '/assets/banners/hero-everyday-ethnic.jpg', '/shop', 'HERO_SLIDER', 3, 1),
-    ('Wedding Season Specials', 'Curated sherwanis & lehengas', '/assets/banners/festival-collection.jpg', '/collections/wedding', 'FESTIVAL_COLLECTION', 1, 1);
+    ('The Festive Edit', 'Hand-embroidered pieces for the celebration season', 'https://picsum.photos/seed/suvastra-banner-1/1600/600', '/collections/festive', 'HERO_SLIDER', 1, 1),
+    ('New Season, New Weaves', 'Fresh arrivals across kurtas, sarees & sets', 'https://picsum.photos/seed/suvastra-banner-2/1600/600', '/new-arrivals', 'HERO_SLIDER', 2, 1),
+    ('Everyday Ethnic', 'Comfortable co-ords for daily wear', 'https://picsum.photos/seed/suvastra-banner-3/1600/600', '/shop', 'HERO_SLIDER', 3, 1),
+    ('Wedding Season Specials', 'Curated sherwanis & lehengas', 'https://picsum.photos/seed/suvastra-banner-4/1600/600', '/collections/wedding', 'FESTIVAL_COLLECTION', 1, 1);
 
 -- ----------------------------------------------------------------------------
 -- Carts & Wishlist samples

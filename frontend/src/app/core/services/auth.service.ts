@@ -24,7 +24,8 @@ export class AuthService {
   readonly isAuthenticated = computed(() => !!this.currentUserSignal());
   readonly isAdmin = computed(() => this.currentUserSignal()?.role === 'ADMIN');
   readonly isEmployee = computed(() => this.currentUserSignal()?.role === 'EMPLOYEE');
-  readonly isStaff = computed(() => this.isAdmin() || this.isEmployee());
+  readonly isSeller = computed(() => this.currentUserSignal()?.role === 'SELLER');
+  readonly isStaff = computed(() => this.isAdmin() || this.isEmployee() || this.isSeller());
 
   constructor(private readonly http: HttpClient, private readonly tokenStorage: TokenStorageService) {}
 

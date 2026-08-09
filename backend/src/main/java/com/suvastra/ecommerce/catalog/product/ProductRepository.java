@@ -10,7 +10,7 @@ import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
 
-    @EntityGraph(attributePaths = {"images", "variants", "variants.inventory", "category", "subcategory", "brand"})
+    @EntityGraph(attributePaths = {"variants", "variants.inventory", "category", "subcategory", "brand"})
     Optional<Product> findBySlug(String slug);
 
     boolean existsBySlug(String slug);

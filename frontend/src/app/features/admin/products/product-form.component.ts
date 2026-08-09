@@ -10,6 +10,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTabsModule } from '@angular/material/tabs';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
 import { BrandAdminService } from '../../../core/services/admin/brand-admin.service';
 import { CategoryAdminService } from '../../../core/services/admin/category-admin.service';
 import { InventoryAdminService } from '../../../core/services/admin/inventory-admin.service';
@@ -28,7 +29,7 @@ import {
   imports: [
     CommonModule, FormsModule, ReactiveFormsModule,
     MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    MatSlideToggleModule, MatTabsModule, MatChipsModule,
+    MatSlideToggleModule, MatTabsModule, MatChipsModule, ImageUploadComponent,
   ],
   templateUrl: './product-form.component.html',
   styleUrl: './product-form.component.scss',

@@ -5,10 +5,7 @@
       <mat-label>Name</mat-label>
       <input matInput formControlName="name" />
     </mat-form-field>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Logo URL</mat-label>
-      <input matInput formControlName="logoUrl" />
-    </mat-form-field>
+    <app-image-upload formControlName="logoUrl" subfolder="brands" />
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Description</mat-label>
       <textarea matInput rows="3" formControlName="description"></textarea>

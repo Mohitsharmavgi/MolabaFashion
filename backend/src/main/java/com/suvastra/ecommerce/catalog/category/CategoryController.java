@@ -41,7 +41,7 @@ public class CategoryController {
     }
 
     @GetMapping("/admin/all")
-    @PreAuthorize("hasAuthority('CATEGORY_MANAGE')")
+    @PreAuthorize("hasAnyAuthority('CATEGORY_MANAGE', 'PRODUCT_CREATE', 'PRODUCT_UPDATE')")
     @Operation(summary = "[Admin] List all categories including inactive ones (flat, no subcategories)")
     public ResponseEntity<ApiResponse<List<CategoryResponse>>> listAllForAdmin() {
         return ResponseEntity.ok(ApiResponse.success(categoryService.listAllForAdmin()));

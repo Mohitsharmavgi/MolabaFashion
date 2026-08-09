@@ -6,12 +6,13 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
 import { BrandSummary } from '../../../shared/models';
 
 @Component({
   selector: 'app-brand-form-dialog',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSlideToggleModule],
+  imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSlideToggleModule, ImageUploadComponent],
   templateUrl: './brand-form-dialog.component.html',
 })
 export class BrandFormDialogComponent {

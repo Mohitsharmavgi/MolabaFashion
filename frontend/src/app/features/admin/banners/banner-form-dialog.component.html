@@ -9,10 +9,7 @@
       <mat-label>Subtitle</mat-label>
       <input matInput formControlName="subtitle" />
     </mat-form-field>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Image URL</mat-label>
-      <input matInput formControlName="imageUrl" />
-    </mat-form-field>
+    <app-image-upload formControlName="imageUrl" subfolder="banners" />
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Link URL (optional)</mat-label>
       <input matInput formControlName="linkUrl" />

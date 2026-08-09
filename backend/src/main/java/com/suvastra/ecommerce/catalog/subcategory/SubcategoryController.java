@@ -43,7 +43,7 @@ public class SubcategoryController {
     }
 
     @GetMapping("/admin/by-category/{categoryId}")
-    @PreAuthorize("hasAuthority('CATEGORY_MANAGE')")
+    @PreAuthorize("hasAnyAuthority('CATEGORY_MANAGE', 'PRODUCT_CREATE', 'PRODUCT_UPDATE')")
     @Operation(summary = "[Admin] List all subcategories for a category including inactive ones")
     public ResponseEntity<ApiResponse<List<SubcategoryResponse>>> listAllByCategory(@PathVariable Long categoryId) {
         return ResponseEntity.ok(ApiResponse.success(subcategoryService.listByCategory(categoryId, false)));

@@ -4,8 +4,9 @@
 -- Engine: InnoDB, Charset: utf8mb4
 -- Run order: schema.sql -> seed.sql
 -- ============================================================================
+DROP DATABASE IF EXISTS suvastra_ecommerce;
 
-CREATE DATABASE IF NOT EXISTS suvastra_ecommerce
+CREATE DATABASE suvastra_ecommerce
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE suvastra_ecommerce;
@@ -148,7 +149,7 @@ CREATE TABLE `brands` (
     `name`        VARCHAR(150) NOT NULL,
     `slug`        VARCHAR(170) NOT NULL,
     `logo_url`    VARCHAR(500) NULL,
-    `description` TEXT NULL,
+    `description` LONGTEXT NULL,
     `is_active`   TINYINT(1)   NOT NULL DEFAULT 1,
     `created_at`  DATETIME(6)  NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     `updated_at`  DATETIME(6)  NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
@@ -189,7 +190,7 @@ CREATE TABLE `products` (
     `id`                  BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `name`                VARCHAR(200) NOT NULL,
     `slug`                VARCHAR(230) NOT NULL,
-    `description`         TEXT NULL,
+    `description`         LONGTEXT NULL,
     `short_description`   VARCHAR(500) NULL,
     `category_id`         BIGINT UNSIGNED NOT NULL,
     `subcategory_id`      BIGINT UNSIGNED NULL,
@@ -509,7 +510,7 @@ CREATE TABLE `reviews` (
     `product_id`            BIGINT UNSIGNED NOT NULL,
     `user_id`               BIGINT UNSIGNED NOT NULL,
     `order_item_id`         BIGINT UNSIGNED NULL,
-    `rating`                TINYINT UNSIGNED NOT NULL,
+    `rating`                INT NOT NULL,
     `title`                 VARCHAR(150) NULL,
     `comment`               VARCHAR(2000) NULL,
     `is_verified_purchase`  TINYINT(1) NOT NULL DEFAULT 0,

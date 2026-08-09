@@ -9,10 +9,7 @@
       <mat-label>Description</mat-label>
       <textarea matInput rows="2" formControlName="description"></textarea>
     </mat-form-field>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Image URL</mat-label>
-      <input matInput formControlName="imageUrl" />
-    </mat-form-field>
+    <app-image-upload formControlName="imageUrl" subfolder="categories" />
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Icon (Material icon name)</mat-label>
       <input matInput formControlName="icon" />

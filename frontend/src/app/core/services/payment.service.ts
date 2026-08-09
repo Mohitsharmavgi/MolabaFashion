@@ -56,7 +56,7 @@ export class PaymentService {
         key: order.razorpayKeyId,
         amount: order.amountInPaise,
         currency: order.currency,
-        name: 'Suvastra',
+        name: 'Molaba Fashion',
         description: `Order #${order.orderNumber}`,
         order_id: order.razorpayOrderId,
         prefill: {

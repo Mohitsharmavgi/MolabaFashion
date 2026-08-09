@@ -51,6 +51,10 @@ export class LoginComponent {
     }).subscribe({
       next: () => {
         this.toast.success('Welcome back!');
+        if (this.authService.isStaff()) {
+          this.router.navigateByUrl('/admin');
+          return;
+        }
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/';
         this.router.navigateByUrl(returnUrl);
       },

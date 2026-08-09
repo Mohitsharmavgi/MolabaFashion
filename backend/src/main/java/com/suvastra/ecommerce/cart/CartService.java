@@ -36,7 +36,7 @@ public class CartService {
     private final UserRepository userRepository;
     private final ProductCatalogQueryService catalogQueryService;
 
-    @Transactional(readOnly = true)
+    @Transactional
     public CartResponse getCart(Long userId) {
         Cart cart = getOrCreateCart(userId);
         return toResponse(cart);

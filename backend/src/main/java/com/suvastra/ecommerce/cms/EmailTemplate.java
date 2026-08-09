@@ -28,7 +28,7 @@ public class EmailTemplate extends BaseEntity {
     private String subject;
 
     @Lob
-    @Column(name = "body_html", nullable = false)
+    @Column(name = "body_html", nullable = false, columnDefinition = "LONGTEXT")
     private String bodyHtml;
 
     @Column(name = "is_active", nullable = false)
